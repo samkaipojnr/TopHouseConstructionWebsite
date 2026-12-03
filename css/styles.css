@@ -115,6 +115,15 @@ main > section:not(.hero):not(.strip):not(.intro) { padding-block: var(--section
 /* Accent words use the same construction font, in orange — script clashed with the wordmark look. */
 .script { font-family: inherit; font-weight: inherit; text-transform: inherit; letter-spacing: inherit; color: var(--fg-accent); }
 .h2 .script { font-size: 1em; line-height: inherit; }
+/* "Who we are": stack the orange word under the first line and make it larger. */
+.heading-stack { text-wrap: nowrap; }
+.heading-stack .script {
+  display: block;
+  font-size: clamp(3.1rem, 1.85rem + 4vw, 5.6rem); /* ~1.32× the h2 scale */
+  line-height: 0.95;
+  margin-top: 0.06em;
+  white-space: nowrap;
+}
 .label {
   font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; color: var(--fg-muted);
 }

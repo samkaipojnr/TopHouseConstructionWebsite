@@ -115,3 +115,38 @@ test('mobile logo has no navy tile and is hidden at the top of the page', async 
   expect(sw).toBeLessThanOrEqual(390);
   await ctx.close();
 });
+
+test('Who we are stacks PROPERLY under A DECK DONE, larger, and it fits at 390px', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  const title = page.locator('#intro-title');
+  const accent = title.locator('.script');
+  await title.evaluate((e) => e.classList.add('is-in'));
+  const display = await accent.evaluate((e) => getComputedStyle(e).display);
+  expect(display).toBe('block');
+  const sizes = await page.evaluate(() => {
+    const h = document.getElementById('intro-title');
+    const first = h.childNodes[0];
+    const range = document.createRange();
+    range.setStart(first, 0);
+    range.setEnd(first, first.textContent.length);
+    const line = range.getBoundingClientRect();
+    const accent = h.querySelector('.script').getBoundingClientRect();
+    const wrap = h.closest('.wrap').getBoundingClientRect();
+    return {
+      lineTop: line.top, lineBottom: line.bottom,
+      accentTop: accent.top,
+      fontFirst: parseFloat(getComputedStyle(h).fontSize),
+      fontAccent: parseFloat(getComputedStyle(h.querySelector('.script')).fontSize),
+      overflow: h.scrollWidth > h.clientWidth + 1 || accent.right > wrap.right + 1,
+      docOverflow: document.documentElement.scrollWidth > 390,
+    };
+  });
+  expect(sizes.accentTop).toBeGreaterThan(sizes.lineTop + 8);
+  expect(sizes.fontAccent / sizes.fontFirst).toBeGreaterThanOrEqual(1.25);
+  expect(sizes.fontAccent / sizes.fontFirst).toBeLessThanOrEqual(1.41);
+  expect(sizes.overflow).toBeFalsy();
+  expect(sizes.docOverflow).toBeFalsy();
+  await ctx.close();
+});
