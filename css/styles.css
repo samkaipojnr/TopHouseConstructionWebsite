@@ -27,17 +27,15 @@
   --error-on-light: #B3261E;
   --error-on-dark: #FF8A80;
 
-  --font-display: "Bodoni Moda", "Times New Roman", Times, serif;
-  --font-accent: "Great Vibes", "Palatino Linotype", cursive;
+  --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
   --font-body: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-  --fs-h1: clamp(4rem, 2.2rem + 9vw, 12rem);
-  --fs-h2: clamp(2.5rem, 1.6rem + 3.5vw, 5rem);
-  --fs-h3: clamp(2rem, 1.3rem + 2.2vw, 3.5rem);
-  --fs-h4: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem);
-  --fs-h5: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-h1: clamp(3.25rem, 2rem + 6vw, 8rem);
+  --fs-h2: clamp(2.35rem, 1.4rem + 3vw, 4.25rem);
+  --fs-h3: clamp(1.85rem, 1.2rem + 1.8vw, 3rem);
+  --fs-h4: clamp(1.5rem, 1.15rem + 1vw, 2rem);
+  --fs-h5: clamp(1.2rem, 1.05rem + 0.4vw, 1.45rem);
   --fs-label: 0.8125rem;
-  --fs-script: clamp(3rem, 1.4rem + 4.5vw, 6rem);
   --fs-body: 1rem;
 
   --gutter: 1.5rem;
@@ -108,14 +106,15 @@ main > section:not(.hero):not(.strip):not(.intro) { padding-block: var(--section
 
 /* Type */
 .display, .h2, .h3, .h4, .h5, .menu-title {
-  font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.98;
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.05;
 }
-.h2 { font-size: var(--fs-h2); }
+.h2 { font-size: var(--fs-h2); text-wrap: balance; }
 .h3 { font-size: var(--fs-h3); }
-.h4 { font-size: var(--fs-h4); line-height: 1.05; }
-.h5 { font-size: var(--fs-h5); line-height: 1.15; letter-spacing: -0.005em; }
-.script { font-family: var(--font-accent); font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--fg-accent); }
-.h2 .script { font-size: 1.15em; line-height: 0.8; }
+.h4 { font-size: var(--fs-h4); line-height: 1.1; }
+.h5 { font-size: var(--fs-h5); line-height: 1.2; letter-spacing: 0.03em; }
+/* Accent words use the same construction font, in orange — script clashed with the wordmark look. */
+.script { font-family: inherit; font-weight: inherit; text-transform: inherit; letter-spacing: inherit; color: var(--fg-accent); }
+.h2 .script { font-size: 1em; line-height: inherit; }
 .label {
   font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; color: var(--fg-muted);
 }
@@ -234,7 +233,7 @@ main > section:not(.hero):not(.strip):not(.intro) { padding-block: var(--section
 .menu-panel.is-open { opacity: 1; visibility: visible; }
 .menu-title { font-size: 1.25rem; color: var(--orange); letter-spacing: 0.2em; }
 .menu-panel ul { display: grid; }
-.menu-panel li a { display: block; padding: 0.7rem 0; font: 400 clamp(2rem, 9vw, 3rem)/1.05 var(--font-display); text-transform: uppercase; text-decoration: none; border-bottom: 1px solid rgb(255 255 255 / 0.16); }
+.menu-panel li a { display: block; padding: 0.7rem 0; font: 400 clamp(2rem, 9vw, 3rem)/1.1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid rgb(255 255 255 / 0.16); }
 .menu-panel li a:hover { color: var(--orange); }
 .menu-actions { margin-top: auto; display: grid; gap: 0.75rem; }
 .tel-link { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; font-weight: 700; white-space: nowrap; }
@@ -317,13 +316,13 @@ body.menu-open .site-header { z-index: 1600; }
 .why-card { background: var(--card); color: var(--card-fg); border: 1px solid var(--line); border-top: 4px solid var(--orange); padding: 1.75rem; display: grid; gap: 0.9rem; align-content: start; transition: transform var(--dur-m) var(--ease-out), background var(--dur-m) var(--ease-out); }
 .why-card p { color: var(--card-muted); }
 .why-card:hover { transform: translateY(-6px); background: var(--navy-700); }
-.why-num { font: 400 2.5rem/1 var(--font-display); color: var(--orange); }
+.why-num { font: 400 2.5rem/1 var(--font-display); letter-spacing: 0.02em; color: var(--orange); }
 
 /* Process */
 .steps { display: grid; gap: 1.5rem; counter-reset: s; }
 .step { display: grid; gap: 0.75rem; padding: 1.5rem 0 0; border-top: 2px solid var(--navy-900); align-content: start; }
 .step p { color: var(--fg-muted); max-width: 22rem; }
-.step-num { font: 400 clamp(3.5rem, 6vw, 5.5rem)/0.9 var(--font-display); color: var(--fg-accent); }
+.step-num { font: 400 clamp(3.25rem, 5.5vw, 5rem)/1 var(--font-display); letter-spacing: 0.02em; color: var(--fg-accent); }
 @media (min-width: 700px) { .steps { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
 @media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, 1fr); } }
 .process-cta { margin-top: clamp(2.5rem, 5vw, 4rem); display: flex; flex-wrap: wrap; gap: 0.9rem; }

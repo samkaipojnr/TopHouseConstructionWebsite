@@ -14,6 +14,12 @@ async function run(name, vp, mobile) {
   await p.waitForLoadState('networkidle');
   await p.waitForTimeout(1200);
   await shot(p, `screenshots/${name}-hero.png`);
+  if (name === 'desktop-1440') {
+    await p.evaluate(() => document.getElementById('why').scrollIntoView({ block: 'start' }));
+    await p.waitForTimeout(800);
+    const head = p.locator('#why .section-head');
+    await head.screenshot({ path: 'screenshots/desktop-1440-why-heading.png', animations: 'disabled' });
+  }
   // Scrolled header over a light-grey section
   await p.evaluate(() => { const el = document.getElementById('services'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 20); });
   await p.waitForTimeout(700);

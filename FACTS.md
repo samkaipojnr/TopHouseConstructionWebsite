@@ -62,7 +62,12 @@ Unsplash was tried first, but its download links are bot-protected from this env
 
 ## Fonts
 
-Self-hosted Latin subsets (SIL Open Font License, via Google Fonts): Bodoni Moda (display), Great Vibes (script accent), Plus Jakarta Sans (body). Copied from the Espee Kaipo build. They are the house-style free stand-ins for ERA Residence's proprietary faces.
+Self-hosted Latin subsets, SIL Open Font License, via Google Fonts:
+
+- **Anton** (Vernon Adams / The Anton Project Authors) for all display headings, section titles, menu titles and large numbers. A heavy condensed grotesque, chosen to sit closer to the logo wordmark than the previous thin Didone (Bodoni Moda). Licence: `fonts/anton-OFL.txt` (SIL OFL 1.1). Files: `fonts/anton-400-latin.woff2` and `fonts/anton-400-latin-ext.woff2`.
+- **Plus Jakarta Sans** (400 and 700) for body, UI, labels and buttons. Kept for readability.
+
+The orange script accent (Great Vibes) was dropped: a formal script clashed with the construction headings. Accent words such as "straight", "properly", "projects", "questions" and "quote" stay highlighted in orange, but they now use the same Anton font and uppercase treatment as the rest of the heading.
 
 ## Logo files (made from the supplied logo)
 
@@ -81,7 +86,7 @@ The logo is used as supplied (tidied and traced only), so **Cole/Sam should appr
 
 The header is panel-free: no navy tile behind the logo and no navy panel behind the desktop menu. "Get a free quote" and "Call Cole" sit above the menu links. A stronger top gradient on the hero, plus text-shadow on the links, keeps them readable over the photo. The corner logo is hidden at the top of the page (the hero already shows a large logo) and appears once you scroll. Over light sections the header switches to the navy logo and navy text; over dark sections it stays orange and white.
 
-Follows `/workspace/website/style-guide-era.md`: fixed logo tile top-left and stacked nav top-right (solid deep-navy tiles for guaranteed legibility on photos), uppercase Didone headlines with one script word, arch-overlap into the intro band, rising-fill buttons, two-line link hover, image scale-on-hover, scroll reveals, gentle hero parallax (max 8%) and a magnetic hero CTA (desktop only), full-screen mobile menu with focus trap. All of it is disabled or shown in its final state under `prefers-reduced-motion`.
+Follows `/workspace/website/style-guide-era.md`: fixed logo tile top-left and stacked nav top-right (solid deep-navy tiles for guaranteed legibility on photos), uppercase Anton headlines with an orange accent word in the same font, arch-overlap into the intro band, rising-fill buttons, two-line link hover, image scale-on-hover, scroll reveals, gentle hero parallax (max 8%) and a magnetic hero CTA (desktop only), full-screen mobile menu with focus trap. All of it is disabled or shown in its final state under `prefers-reduced-motion`.
 
 ### Palette (navy scheme, updated 3 Dec 2026 to match Sam's navy logo; includes greys)
 
