@@ -1,0 +1,18 @@
+{
+  "name": "top-house-construction",
+  "version": "1.0.0",
+  "description": "Static site for Top House Construction (decking, bathroom remodels, handyman repairs, Auckland).",
+  "scripts": {
+    "test": "playwright test",
+    "shots": "node tools-shots.mjs"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "lighthouse": "^13.7.0"
+  },
+  "private": true
+}

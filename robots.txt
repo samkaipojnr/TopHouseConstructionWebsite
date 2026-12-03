@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace with the live domain before launch
+Sitemap: https://www.top-house-construction.example/sitemap.xml
