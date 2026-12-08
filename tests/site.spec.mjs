@@ -1,17 +1,29 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
+
+const H1 = 'Auckland deck builders: built properly, quoted clearly';
+const ORDER = ['hero', 'intro', 'services', 'why', 'deck-repair', 'quote-includes', 'materials', 'bathrooms', 'one-person', 'process', 'gallery', 'faq', 'contact'];
 
 test('phone link and CTAs are present', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('a[href="tel:+6421479936"]').first()).toBeVisible();
   expect(await page.locator('a[href="tel:+6421479936"]').count()).toBeGreaterThanOrEqual(4);
   await expect(page.getByRole('link', { name: 'Get a free quote' }).first()).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1, name: 'Top House Construction, decking builders in Auckland' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: H1 })).toBeVisible();
+  expect(await page.locator('h1').count()).toBe(1);
+  await expect(page.locator('.hero-logo')).toHaveAttribute('alt', 'Top House Construction');
+  await expect(page).toHaveTitle('Auckland Deck Builders | Top House Construction');
 });
 
 test('no leftover forbidden claims or invented facts', async ({ page }) => {
   await page.goto('/');
-  const text = (await page.locator('body').innerText()).toLowerCase();
+  // Confirm notes and the FAQ question are allowed to mention a guarantee; nothing else may.
+  const text = (await page.evaluate(() => {
+    const b = document.body.cloneNode(true);
+    b.querySelectorAll('.confirm-note, summary, script').forEach((n) => n.remove());
+    return b.textContent;
+  })).toLowerCase();
   for (const bad of ['years of experience', 'award', '5-star', 'five star', 'testimonial', 'guarantee', 'lorem']) {
     expect(text).not.toContain(bad);
   }
@@ -148,5 +160,98 @@ test('Who we are stacks PROPERLY under A DECK DONE, larger, and it fits at 390px
   expect(sizes.fontAccent / sizes.fontFirst).toBeLessThanOrEqual(1.41);
   expect(sizes.overflow).toBeFalsy();
   expect(sizes.docOverflow).toBeFalsy();
+  await ctx.close();
+});
+
+test('copy sections: the 5 new sections exist and the page follows the COPY.md order', async ({ page }) => {
+  await page.goto('/');
+  for (const id of ['deck-repair', 'quote-includes', 'materials', 'bathrooms', 'one-person']) {
+    await expect(page.locator('section#' + id)).toHaveCount(1);
+    await expect(page.locator('section#' + id + ' h2')).toBeVisible();
+  }
+  const ids = await page.evaluate(() => [...document.querySelectorAll('main > section[id]')].map((s) => s.id));
+  expect(ids).toEqual(ORDER);
+});
+
+test('FAQ: 10 accordions that open and close with the keyboard', async ({ page }) => {
+  await page.goto('/');
+  const items = page.locator('#faq details');
+  await expect(items).toHaveCount(10);
+  const first = items.first();
+  await first.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(first).toHaveAttribute('open', '');
+  await expect(first.locator('p')).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(first).not.toHaveAttribute('open', '');
+});
+
+test('confirm placeholders match CONFIRM-LIST.md and are visibly marked', async ({ page }) => {
+  await page.goto('/');
+  const md = readFileSync(new URL('../CONFIRM-LIST.md', import.meta.url), 'utf8');
+  const listed = [...md.matchAll(/^\| (C\d{2}) \|/gm)].map((m) => m[1]);
+  const onPage = await page.evaluate(() => [...document.querySelectorAll('[data-confirm]')].map((e) => e.dataset.confirm));
+  expect(listed.length).toBeGreaterThan(0);
+  expect(onPage).toEqual(listed);
+  expect(new Set(onPage).size).toBe(onPage.length);
+  // every one carries a visible "[Confirm: ...]" note and a dashed outline
+  const bad = await page.evaluate(() => [...document.querySelectorAll('[data-confirm]')].filter((e) => {
+    const note = e.querySelector('.confirm-note');
+    return !note || !/^\[Confirm: .+\]$/.test(note.textContent.trim()) || getComputedStyle(e).borderTopStyle !== 'dashed';
+  }).map((e) => e.dataset.confirm));
+  expect(bad).toEqual([]);
+  // no raw markers left in the page
+  const html = await page.content();
+  expect(html).not.toContain('[[');
+  expect(html).not.toContain('CONFIRM WITH COLE');
+});
+
+test('materials: cards on desktop, keyboard tablist on mobile', async ({ browser }) => {
+  const desk = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const p1 = await desk.newPage();
+  await p1.goto('/');
+  await expect(p1.locator('[data-tablist]')).toBeHidden();
+  for (const id of ['mat-pine', 'mat-kwila', 'mat-composite']) await expect(p1.locator('#' + id)).toBeVisible();
+  await desk.close();
+
+  const mob = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await mob.newPage();
+  await page.goto('/');
+  const tabs = page.getByRole('tab');
+  await expect(tabs).toHaveCount(3);
+  await expect(page.locator('#mat-pine')).toBeVisible();
+  await expect(page.locator('#mat-kwila')).toBeHidden();
+  await tabs.first().focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#tab-kwila')).toBeFocused();
+  await expect(page.locator('#tab-kwila')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#mat-kwila')).toBeVisible();
+  await expect(page.locator('#mat-pine')).toBeHidden();
+  await page.keyboard.press('End');
+  await expect(page.locator('#mat-composite')).toBeVisible();
+  await page.keyboard.press('Home');
+  await expect(page.locator('#mat-pine')).toBeVisible();
+  await mob.close();
+});
+
+test('choosing Decking shows the optional new-or-replacement question', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#field-decktype')).toBeHidden();
+  await page.selectOption('#f-service', 'Decking');
+  await expect(page.locator('#field-decktype')).toBeVisible();
+  await page.selectOption('#f-service', 'Other');
+  await expect(page.locator('#field-decktype')).toBeHidden();
+});
+
+test('axe at 390px mobile (materials tablist active): no WCAG A/AA violations', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('is-in')));
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  console.log(r.violations.map((v) => v.id + ': ' + v.nodes.map((n) => n.target.join(' ')).slice(0, 6).join(' | ')));
+  expect(r.violations).toEqual([]);
   await ctx.close();
 });

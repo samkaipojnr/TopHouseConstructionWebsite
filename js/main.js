@@ -100,8 +100,64 @@
   document.querySelectorAll("[data-service]").forEach(function (a) {
     a.addEventListener("click", function () {
       var sel = document.getElementById("f-service");
-      if (sel) sel.value = a.getAttribute("data-service");
+      if (sel) {
+        sel.value = a.getAttribute("data-service");
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
     });
+  });
+
+  /* Materials: three cards side by side on wide screens; an ARIA tablist (arrow keys, Home/End) on small screens. */
+  document.querySelectorAll("[data-tabs]").forEach(function (box) {
+    var list = box.querySelector("[data-tablist]");
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    var mq = window.matchMedia("(max-width: 899px)");
+    var current = 0;
+    function select(i, focus) {
+      current = i;
+      tabs.forEach(function (t, j) {
+        var on = j === i;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        if (mq.matches) panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    function apply() {
+      if (mq.matches) {
+        box.classList.add("is-tabs");
+        list.hidden = false;
+        panels.forEach(function (p, j) {
+          p.setAttribute("role", "tabpanel");
+          p.setAttribute("aria-labelledby", tabs[j].id);
+          p.tabIndex = 0;
+        });
+        select(current, false);
+      } else {
+        box.classList.remove("is-tabs");
+        list.hidden = true;
+        panels.forEach(function (p) {
+          p.removeAttribute("role");
+          p.setAttribute("aria-labelledby", p.querySelector("h3").id);
+          p.removeAttribute("tabindex");
+          p.hidden = false;
+        });
+      }
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var n = tabs.length, k = e.key, next = null;
+        if (k === "ArrowRight" || k === "ArrowDown") next = (i + 1) % n;
+        else if (k === "ArrowLeft" || k === "ArrowUp") next = (i - 1 + n) % n;
+        else if (k === "Home") next = 0;
+        else if (k === "End") next = n - 1;
+        if (next !== null) { e.preventDefault(); select(next, true); }
+      });
+    });
+    mq.addEventListener("change", apply);
+    apply();
   });
 
   /* Mobile menu with focus trap */

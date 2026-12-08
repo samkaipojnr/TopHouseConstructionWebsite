@@ -25,31 +25,44 @@
     if (mb) mb.textContent = String(maxMB);
   }
 
+  /* Optional "new deck or replacement?" question only shows when Decking is chosen */
+  var deckWrap = document.getElementById("field-decktype");
+  var serviceSel = document.getElementById("f-service");
+  function syncDeckType() {
+    if (!deckWrap || !serviceSel) return;
+    var show = serviceSel.value === "Decking";
+    deckWrap.hidden = !show;
+    if (!show) document.getElementById("f-decktype").value = "";
+  }
+  if (serviceSel) serviceSel.addEventListener("change", syncDeckType);
+  form.addEventListener("reset", function () { setTimeout(syncDeckType, 0); });
+  syncDeckType();
+
   var fields = {
-    name: { el: document.getElementById("f-name"), err: document.getElementById("f-name-err"), label: "Name" },
+    name: { el: document.getElementById("f-name"), err: document.getElementById("f-name-err"), label: "Your name" },
     phone: { el: document.getElementById("f-phone"), err: document.getElementById("f-phone-err"), label: "Phone" },
     email: { el: document.getElementById("f-email"), err: document.getElementById("f-email-err"), label: "Email" },
-    service: { el: document.getElementById("f-service"), err: document.getElementById("f-service-err"), label: "Service needed" },
+    service: { el: document.getElementById("f-service"), err: document.getElementById("f-service-err"), label: "What do you need?" },
     photo: { el: photoInput, err: document.getElementById("f-photo-err"), label: "Photo" }
   };
 
   function validators() {
     var v = {};
-    v.name = function (x) { return x.trim().length < 2 ? "Please enter your name." : ""; };
+    v.name = function (x) { return x.trim().length < 2 ? "Please tell us your name." : ""; };
     v.phone = function (x) {
       var digits = x.replace(/\D/g, "");
-      if (!x.trim()) return "Please enter a phone number we can reach you on.";
-      return digits.length < 7 || digits.length > 15 ? "Please enter a valid phone number, for example 021 123 4567." : "";
+      if (!x.trim()) return "Please add a phone number so we can reach you.";
+      return digits.length < 7 || digits.length > 15 ? "That doesn't look like a phone number. Please check it." : "";
     };
     v.email = function (x) {
-      if (!x.trim()) return "Please enter your email address.";
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.trim()) ? "" : "Please enter a valid email address, for example name@example.com.";
+      if (!x.trim()) return "Please add your email address.";
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.trim()) ? "" : "That email doesn't look right. Please check it.";
     };
-    v.service = function (x) { return x ? "" : "Please choose the service you need."; };
+    v.service = function (x) { return x ? "" : "Please choose what you need."; };
     v.photo = function () {
       if (!cfg.enableFileUpload || !photoInput || !photoInput.files || !photoInput.files[0]) return "";
       var f = photoInput.files[0];
-      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return "Please choose a JPG, PNG or WebP image.";
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return "Please choose a JPG, PNG or WebP photo.";
       if (f.size > maxMB * 1024 * 1024) return "That photo is too large. Please choose one under " + maxMB + " MB.";
       return "";
     };
@@ -114,7 +127,7 @@
   function setBusy(busy) {
     submitBtn.disabled = busy;
     submitBtn.setAttribute("aria-busy", busy ? "true" : "false");
-    submitLabel.textContent = busy ? "Sending..." : "Send my quote request";
+    submitLabel.textContent = busy ? "Sending..." : "Get my free quote";
   }
 
   function showSuccess() {
@@ -132,7 +145,7 @@
       var list = problems.map(function (p) {
         return '<li><a href="#' + fields[p.key].el.id + '">' + esc(fields[p.key].label) + ": " + esc(p.msg) + "</a></li>";
       }).join("");
-      showAlert("Please fix the following and try again:<ul>" + list + "</ul>", false);
+      showAlert("Please fix the highlighted fields and try again.<ul>" + list + "</ul>", false);
       fields[problems[0].key].el.focus();
       return;
     }
@@ -165,7 +178,7 @@
       })
       .then(function () { form.reset(); clearAlert(); showSuccess(); })
       .catch(function () {
-        showAlert("Sorry, your request did not send. Please try again, or contact us on " + esc(cfg.phoneForErrors || "021 479 936") + ".", true);
+        showAlert("<strong>Sorry, that didn't send.</strong> Something went wrong and your request didn't go through. Please try again, or call Cole on " + esc(cfg.phoneForErrors || "021 479 936") + " and we'll sort it out.", true);
       })
       .then(function () { setBusy(false); });
   });

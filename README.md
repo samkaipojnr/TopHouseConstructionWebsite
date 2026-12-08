@@ -13,7 +13,8 @@ Styled after the agency house style (`../style-guide-era.md`, modelled on ERA Re
 
 | Path | What |
 | --- | --- |
-| `index.html` | The whole site (single page: hero, services, why, process, gallery, FAQ, contact) |
+| `index.html` | The whole site (single page: hero, strip, intro, services, why, deck repair, quote includes, materials, bathrooms, one person, process, gallery, FAQ, contact). Copy from `COPY.md` |
+| `CONFIRM-LIST.md` | Every `[CONFIRM WITH COLE]` claim on the page (dashed-orange placeholders), with what to do when Cole confirms or declines |
 | `css/styles.css`, `css/fonts.css` | Styles (greys, colours and motion tokens are at the top of `styles.css`) |
 | `js/config.js` | **The one place to connect the form** |
 | `js/form.js`, `js/main.js` | Form logic; menu, reveals, parallax |
@@ -47,7 +48,7 @@ Client-side validation (required: name, phone, email, service), error summary pl
 
 ## Replace the placeholders
 
-Search for `[` in `index.html` (and see the table in FACTS.md). Items to fill: email, opening hours, street address, LBP/licence details, materials answer in the FAQ, real project photos in the gallery and services (replace `assets/img/*`), social links in the JSON-LD, and the domain.
+Search for `[` in `index.html` (and see the table in FACTS.md). Claims that need Cole's yes or no (LBP, materials, quote, deposit, guarantee and more) are listed separately in `CONFIRM-LIST.md`; search for `data-confirm`. Items to fill: email, opening hours, street address, real project photos in the gallery and services (replace `assets/img/*`), social links in the JSON-LD, and the domain.
 
 **Domain:** replace `www.top-house-construction.example` everywhere (`index.html` canonical, Open Graph, Twitter and JSON-LD, `robots.txt`, `sitemap.xml`).
 

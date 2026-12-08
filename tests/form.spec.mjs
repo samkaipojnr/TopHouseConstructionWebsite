@@ -38,7 +38,7 @@ test('shows accessible errors for an empty submit and posts nothing', async ({ p
   await page.click('[data-submit]');
   const summary = page.locator('#form-errors');
   await expect(summary).toBeVisible();
-  await expect(summary).toContainText('Please fix the following');
+  await expect(summary).toContainText('Please fix the highlighted fields');
   await expect(page.locator('#f-name')).toHaveAttribute('aria-invalid', 'true');
   await expect(page.locator('#f-name-err')).toBeVisible();
   await expect(page.locator('#f-phone-err')).toContainText('phone number');
@@ -54,8 +54,8 @@ test('rejects a malformed email and phone', async ({ page }) => {
   await page.fill('#f-email', 'not-an-email');
   await page.fill('#f-phone', '12');
   await page.click('[data-submit]');
-  await expect(page.locator('#f-email-err')).toContainText('valid email');
-  await expect(page.locator('#f-phone-err')).toContainText('valid phone');
+  await expect(page.locator('#f-email-err')).toContainText("doesn't look right");
+  await expect(page.locator('#f-phone-err')).toContainText("doesn't look like a phone number");
 });
 
 test('success state with a mocked 200 response', async ({ page }) => {
@@ -69,7 +69,7 @@ test('success state with a mocked 200 response', async ({ page }) => {
   await page.click('[data-submit]');
   const ok = page.locator('#form-success');
   await expect(ok).toBeVisible();
-  await expect(ok).toContainText('Thank you');
+  await expect(ok).toContainText("Thanks, we've got your request");
   await expect(page.locator('#quote-form')).toBeHidden();
   await expect(ok).toBeFocused();
   expect(body).toContain('Test Person');
@@ -81,7 +81,7 @@ test('error state with a mocked 500 response, form stays filled', async ({ page 
   await setup(page, { formspreeEndpoint: MOCK_URL });
   await fillValid(page);
   await page.click('[data-submit]');
-  await expect(page.locator('#form-errors')).toContainText('did not send');
+  await expect(page.locator('#form-errors')).toContainText("didn't send");
   await expect(page.locator('#form-errors')).toContainText('021 479 936');
   await expect(page.locator('#quote-form')).toBeVisible();
   await expect(page.locator('#f-name')).toHaveValue('Test Person');
@@ -93,7 +93,7 @@ test('error state when the network fails', async ({ page }) => {
   await setup(page, { formspreeEndpoint: MOCK_URL });
   await fillValid(page);
   await page.click('[data-submit]');
-  await expect(page.locator('#form-errors')).toContainText('did not send');
+  await expect(page.locator('#form-errors')).toContainText("didn't send");
 });
 
 test('honeypot: a filled trap field sends nothing', async ({ page }) => {

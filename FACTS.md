@@ -24,26 +24,30 @@ Provenance of everything on the site. If it is not listed under "Confirmed", it 
 | `[Email address]` | Contact section, footer, JSON-LD `email` | Cole / Sam |
 | `[Opening hours]` | Contact section, JSON-LD `openingHours` | Cole |
 | `[Street address]`, `[Postcode]` | Footer, JSON-LD `address` | Cole (only if he wants an address shown; otherwise delete the lines) |
-| `[LBP number, if applicable]`, licence details | Trust strip, footer, FAQ "Are you licensed?" | Cole |
-| `[Materials: to be confirmed by Cole.]` | FAQ "What materials do you build decks with?" | Cole |
-| `[Project photo: ...]` tiles | Gallery section | Cole (real photos of completed work) |
-| `[Facebook page URL]`, `[Instagram URL]` | JSON-LD `sameAs` | Cole (remove if none) |
+| LBP number / licence, company name and NZBN | Now `[CONFIRM WITH COLE]` items, not plain placeholders: trust strip (C04), FAQ 7 (C44), footer (C52, C53). See CONFIRM-LIST.md | Cole |
+| Materials he builds with | Now `[CONFIRM WITH COLE]` items (C06, C20, C40). See CONFIRM-LIST.md | Cole |
+| `[Project photo: ...]` tiles, `[Project caption: ...]`, `[Project caption intro: ...]` | Gallery section. Each tile's future alt text is in its `data-alt` attribute (from COPY.md section 14) | Cole (real photos of completed work) |
+| `[Facebook page URL]`, `[Instagram URL]` | JSON-LD `sameAs`, footer | Cole (remove if none) |
+| `[Street address, only if Cole wants it shown; otherwise delete]` | Footer | Cole |
 | Form endpoint / access key | `js/config.js` (`[YOUR_FORMSPREE_FORM_ID]`, `[YOUR_WEB3FORMS_ACCESS_KEY]`) | Sam sets up the form service |
 | Domain | `www.top-house-construction.example` in canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml (a reserved `.example` placeholder domain) | Sam, once the domain is chosen |
 | Stock photos | See below | Replace with Cole's own project photos |
 
-## Draft copy that Cole should approve
+## Site copy (conversion copy from COPY.md, 7 Dec 2026)
 
-All headings and paragraphs are generic and written by us. They make no claims about years in business, number of projects, awards, reviews, guarantees, prices or credentials. Cole should confirm that these generic statements are accurate for his business:
+All visible wording now comes from `COPY.md` (Ad Strategist & Copywriter, 7 Dec 2026, for Agency Chief), used word for word. The one exception is the H1. Agency Chief chose the SEO alternative "Auckland deck builders: built properly, quoted clearly" instead of COPY.md's main headline "A deck you'll love. A quote you'll understand." That line is still used, as the footer tagline.
 
-- "Quotes: Free, no obligation" (from the brief's "Get a free quote").
-- Decking service bullets: new decks, replacing or repairing worn decking, steps/handrails/balustrades, help choosing materials. (Generic: confirm what he actually offers.)
-- Bathroom remodelling description: fresh layout, new fittings, clean finish. (Generic.)
-- "Why choose us": decking focus, clear quote, plain talking, one call for more. (Generic, no statistics.)
-- Process steps: enquiry, talk it through, quote, do the work. (Generic: confirm his real process.)
-- FAQ answers: free quotes; Auckland; the council consent answer is deliberately non-specific (no legal rules stated).
+- **Claims that need Cole:** every `[CONFIRM WITH COLE: ...]` marker is on the page as a dashed-orange `.confirm` placeholder with a visible "[Confirm: ...]" note, so none is presented as fact. There are 53, listed with selectors, line numbers and confirm/decline actions in **CONFIRM-LIST.md**. Do not launch with any still showing.
+- **Meta description:** COPY.md's fallback is live, because the preferred one claims "detailed written quotes" and "a tidy site" (CONFIRM-LIST.md P01).
+- **Held back until confirmed:** the 4th trust-strip item, "Written quote" (P02), and the reviews slot (P03, commented out in `#gallery`).
+- **Not on the site at all:** the reference-only price ranges (COPY.md section 19). No dollar figures appear anywhere.
+- **Material pros and cons** (`#materials`) are general trade guidance, attributed in COPY.md to SF Building, ArchiPro (Superior Renovations), Ashford Build and Deck Builders North Shore. A visible note on the page says so.
+- **Building consent:** the wording is soft. It states no rules, heights or legal advice.
+- **Unconfirmed lines kept from Agency Chief's choices:** the H1 "built properly, quoted clearly", "Get a free quote" and the trust-strip "Free" are as briefed. Cole should still approve the "free" wording (C03, C48, C49).
 
-No testimonials, ratings, statistics, years in business, prices or credentials appear anywhere.
+Section order (COPY.md section 1): hero, trust strip, intro, services, why, **deck-repair** (new), **quote-includes** (new), **materials** (new), **bathrooms** (new), **one-person** (new), process, gallery, FAQ (10), contact, footer.
+
+No testimonials, ratings, statistics, years in business, prices, guarantees or credentials are stated as fact anywhere.
 
 ## Images (all openly licensed STOCK PLACEHOLDERS, not Cole's work)
 
@@ -53,7 +57,7 @@ Downloaded locally from Pexels (Pexels License: free for commercial use, no attr
 | --- | --- | --- | --- | --- |
 | `assets/img/hero-deck.webp`, `hero-deck-mobile.webp`, `deck-card.webp`, `og-image.jpg` (background) | Hero, social share image | Stradbroke Island Coastal Homes | https://www.pexels.com/photo/modern-patio-with-open-wooden-deck-and-furniture-37588542/ | Pexels License https://www.pexels.com/license/ |
 | `assets/img/deck-feature.webp` | Decking feature | Curtis Adams | https://www.pexels.com/photo/wooden-deck-with-table-and-chairs-12700434/ | Pexels License |
-| `assets/img/bathroom.webp` | Bathroom card | Alex Tyson | https://www.pexels.com/photo/interior-of-a-modern-bathroom-19991843/ | Pexels License |
+| `assets/img/bathroom.webp` | Bathroom card and the `#bathrooms` section (same stock image, same placeholder alt) | Alex Tyson | https://www.pexels.com/photo/interior-of-a-modern-bathroom-19991843/ | Pexels License |
 | `assets/img/handyman.webp` | Handyman card | Ksenia Chernaya | https://www.pexels.com/photo/crop-person-screwing-door-hinge-5691502/ | Pexels License |
 
 Processing: resized, cropped and converted to WebP/JPEG only. The photos were not taken in Auckland. Some show overseas or non-NZ homes, so real photos matter before launch.
