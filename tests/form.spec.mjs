@@ -22,19 +22,34 @@ async function setup(page, overrides = {}) {
   await page.goto('/');
 }
 
+/* The form is 3 steps: 1 project (service), 2 details (suburb, notes, photo), 3 contact (name, phone, email).
+   goStep(page, n) walks a valid form forward to step n; fillValid() leaves it on step 3, ready to submit. */
+async function goStep(page, n) {
+  await page.selectOption('#f-service', 'Decking');
+  await page.locator('.form-step[data-step="1"] [data-next]').click();
+  if (n === 2) return;
+  await page.fill('#f-suburb', 'Testville');
+  await page.fill('#f-details', 'Mock test only.');
+  await page.locator('.form-step[data-step="2"] [data-next]').click();
+}
 async function fillValid(page) {
+  await goStep(page, 3);
   await page.fill('#f-name', 'Test Person');
   await page.fill('#f-phone', '021 123 4567');
   await page.fill('#f-email', 'test@example.com');
-  await page.fill('#f-suburb', 'Testville');
-  await page.selectOption('#f-service', 'Decking');
-  await page.fill('#f-details', 'Mock test only.');
 }
 
 test('shows accessible errors for an empty submit and posts nothing', async ({ page }) => {
   let posted = 0;
   await page.route(MOCK_URL, (r) => { posted++; r.fulfill({ status: 200, body: '{"ok":true}' }); });
   await setup(page, { formspreeEndpoint: MOCK_URL });
+  // step 1: Next is blocked until a service is chosen
+  await page.locator('.form-step[data-step="1"] [data-next]').click();
+  await expect(page.locator('#f-service-err')).toContainText('choose');
+  await expect(page.locator('#f-service')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#f-service')).toBeFocused();
+  // step 3: an empty submit lists every problem
+  await goStep(page, 3);
   await page.click('[data-submit]');
   const summary = page.locator('#form-errors');
   await expect(summary).toBeVisible();
@@ -43,7 +58,6 @@ test('shows accessible errors for an empty submit and posts nothing', async ({ p
   await expect(page.locator('#f-name-err')).toBeVisible();
   await expect(page.locator('#f-phone-err')).toContainText('phone number');
   await expect(page.locator('#f-email-err')).toContainText('email');
-  await expect(page.locator('#f-service-err')).toContainText('choose');
   await expect(page.locator('#f-name')).toBeFocused();
   expect(posted).toBe(0);
 });
@@ -131,6 +145,8 @@ test('web3forms provider uses the botcheck honeypot and sends the access key', a
 
 test('photo upload field is hidden unless enabled in config', async ({ page }) => {
   await setup(page);
+  await goStep(page, 2);
+  await expect(page.locator('.form-step[data-step="2"]')).toHaveClass(/is-current/);
   await expect(page.locator('#field-photo')).toBeHidden();
   await page.close();
 });
@@ -138,13 +154,40 @@ test('photo upload field is hidden unless enabled in config', async ({ page }) =
 test('photo upload field appears when enabled and is validated', async ({ page }) => {
   await page.route(MOCK_URL, (r) => r.fulfill({ status: 200, body: '{"ok":true}' }));
   await setup(page, { formspreeEndpoint: MOCK_URL, enableFileUpload: true });
-  // config is patched on DOMContentLoaded; form.js is deferred and runs after, so it sees it.
+  await goStep(page, 2);
   await expect(page.locator('#field-photo')).toBeVisible();
-  await fillValid(page);
   await page.setInputFiles('#f-photo', { name: 'x.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') });
-  await page.click('[data-submit]');
+  await page.locator('.form-step[data-step="2"] [data-next]').click();
   await expect(page.locator('#f-photo-err')).toContainText('JPG, PNG or WebP');
+  await expect(page.locator('.form-step[data-step="2"]')).toHaveClass(/is-current/);
   await page.setInputFiles('#f-photo', { name: 'x.png', mimeType: 'image/png', buffer: Buffer.from([137, 80, 78, 71]) });
+  await page.locator('.form-step[data-step="2"] [data-next]').click();
+  await page.fill('#f-name', 'Test Person');
+  await page.fill('#f-phone', '021 123 4567');
+  await page.fill('#f-email', 'test@example.com');
   await page.click('[data-submit]');
   await expect(page.locator('#form-success')).toBeVisible();
+});
+
+test('Enter on an early step moves to the next step instead of submitting', async ({ page }) => {
+  let posted = 0;
+  await page.route(MOCK_URL, (r) => { posted++; r.fulfill({ status: 200, body: '{}' }); });
+  await setup(page, { formspreeEndpoint: MOCK_URL });
+  await goStep(page, 2);
+  await page.focus('#f-suburb');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.form-step[data-step="3"]')).toHaveClass(/is-current/);
+  expect(posted).toBe(0);
+});
+
+test('"Send another request" returns to step 1 with an empty form', async ({ page }) => {
+  await page.route(MOCK_URL, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
+  await setup(page, { formspreeEndpoint: MOCK_URL });
+  await fillValid(page);
+  await page.click('[data-submit]');
+  await expect(page.locator('#form-success')).toBeVisible();
+  await page.click('[data-form-reset]');
+  await expect(page.locator('.form-step[data-step="1"]')).toHaveClass(/is-current/);
+  await expect(page.locator('#f-service')).toBeFocused();
+  await expect(page.locator('#f-service')).toHaveValue('');
 });

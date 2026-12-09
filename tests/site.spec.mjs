@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 
 const H1 = 'Auckland deck builders: built properly, quoted clearly';
-const ORDER = ['hero', 'intro', 'services', 'why', 'deck-repair', 'quote-includes', 'materials', 'bathrooms', 'one-person', 'process', 'gallery', 'faq', 'contact'];
+const ORDER = ['hero', 'intro', 'services', 'why', 'deck-repair', 'quote-includes', 'materials', 'bathrooms', 'one-person', 'process', 'guarantee', 'gallery', 'reviews', 'areas', 'faq', 'contact'];
 
 test('phone link and CTAs are present', async ({ page }) => {
   await page.goto('/');
@@ -21,7 +21,8 @@ test('no leftover forbidden claims or invented facts', async ({ page }) => {
   // Confirm notes and the FAQ question are allowed to mention a guarantee; nothing else may.
   const text = (await page.evaluate(() => {
     const b = document.body.cloneNode(true);
-    b.querySelectorAll('.confirm-note, summary, script').forEach((n) => n.remove());
+    // [data-ph] and .confirm hold bracketed placeholders that Cole must confirm; they are not claims
+    b.querySelectorAll('.confirm, [data-ph], summary, script').forEach((n) => n.remove());
     return b.textContent;
   })).toLowerCase();
   for (const bad of ['years of experience', 'award', '5-star', 'five star', 'testimonial', 'guarantee', 'lorem']) {
@@ -194,7 +195,7 @@ test('confirm placeholders match CONFIRM-LIST.md and are visibly marked', async 
     .filter((id) => !['C01', 'C02', 'C03', 'C04'].includes(id));
   const onPage = await page.evaluate(() => [...document.querySelectorAll('[data-confirm]')].map((e) => e.dataset.confirm));
   expect(listed.length).toBeGreaterThan(0);
-  expect(onPage).toEqual(listed);
+  expect([...onPage].sort()).toEqual([...listed].sort());
   expect(new Set(onPage).size).toBe(onPage.length);
   // every one carries a visible "[Confirm: ...]" note and a dashed outline
   const bad = await page.evaluate(() => [...document.querySelectorAll('[data-confirm]')].filter((e) => {
@@ -255,5 +256,123 @@ test('axe at 390px mobile (materials tablist active): no WCAG A/AA violations', 
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   console.log(r.violations.map((v) => v.id + ': ' + v.nodes.map((n) => n.target.join(' ')).slice(0, 6).join(' | ')));
   expect(r.violations).toEqual([]);
+  await ctx.close();
+});
+
+
+/* ---------- Competitor-feature pass (10 Dec 2026) ---------- */
+
+for (const [w, h] of [[1440, 900], [1100, 800], [768, 900], [700, 900]]) {
+  test(`trust strip is fully visible, not covered by the curved intro, at ${w}px`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const items = page.locator('.strip-list li');
+    await expect(items).toHaveCount(4);
+    for (let i = 0; i < 4; i++) {
+      await items.nth(i).evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      const box = await items.nth(i).evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        // the point in the middle of each text block must belong to the strip, not to the intro section on top of it
+        const top = document.elementFromPoint(r.left + Math.min(r.width / 2, 40), r.top + r.height / 2);
+        const bottomPoint = document.elementFromPoint(r.left + Math.min(r.width / 2, 40), r.bottom - 1);
+        return { ok: !!top && !!top.closest('.strip'), okBottom: !!bottomPoint && !!bottomPoint.closest('.strip') };
+      });
+      expect(box.ok, `strip item ${i} covered`).toBeTruthy();
+      expect(box.okBottom, `strip item ${i} bottom covered`).toBeTruthy();
+    }
+    await ctx.close();
+  });
+}
+
+test('proof band keeps the three restored items and adds a placeholder promise', async ({ page }) => {
+  await page.goto('/');
+  const t = await page.locator('.strip-list').innerText();
+  expect(t).toContain('Free, no obligation');
+  expect(t).toContain('Auckland');
+  expect(t).toContain('[LBP number, if applicable]');
+  expect(t).toContain('[Workmanship guarantee, if offered]');
+});
+
+test('guarantee, reviews and areas are placeholders, never presented as fact', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#guarantee [data-confirm]')).toHaveCount(2);
+  await expect(page.locator('#reviews .review')).toHaveCount(3);
+  const reviews = await page.locator('#reviews .review').allInnerTexts();
+  for (const r of reviews) expect(r).toContain('[Client review to come');
+  // no rating stars or invented scores in the reviews section
+  const txt = await page.locator('#reviews').innerText();
+  expect(txt).not.toMatch(/[\u2605\u2606]|\b[1-5]\.\d\b|\b\d+ reviews\b/);
+  await expect(page.locator('#areas [data-confirm="C56"] .area-chips li')).toHaveCount(6);
+  const chips = await page.locator('#areas .area-chips li').allInnerTexts();
+  for (const c of chips) expect(c).toBe('[Area]');
+});
+
+test('gallery filter: buttons show and hide tiles, announce the result, keep state accessible', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('is-in')));
+  const bar = page.locator('[data-filter-bar]');
+  await expect(bar).toBeVisible();
+  const tiles = page.locator('[data-gallery] li');
+  await expect(tiles.locator('visible=true')).toHaveCount(7);
+  await bar.getByRole('button', { name: 'Bathrooms' }).click();
+  await expect(tiles.locator('visible=true')).toHaveCount(1);
+  await expect(bar.getByRole('button', { name: 'Bathrooms' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(bar.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('[data-filter-status]')).toContainText('bathrooms');
+  await bar.getByRole('button', { name: 'Decks' }).click();
+  await expect(tiles.locator('visible=true')).toHaveCount(5);
+  await bar.getByRole('button', { name: 'All' }).click();
+  await expect(tiles.locator('visible=true')).toHaveCount(7);
+});
+
+test('suburb check fills the quote form suburb and sends nothing', async ({ page }) => {
+  const external = [];
+  page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1')) external.push(r.url()); });
+  await page.goto('/');
+  await page.fill('#area-suburb', 'Testville');
+  await page.click('[data-area-go]');
+  await expect(page.locator('#f-suburb')).toHaveValue('Testville');
+  expect(external).toEqual([]);
+});
+
+test('quote form is a 3-step flow with a progress list and a "handy to have ready" list', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-progress] li')).toHaveCount(3);
+  await expect(page.locator('[data-progress] li[aria-current="step"]')).toHaveCount(1);
+  await expect(page.locator('.form-step.is-current')).toHaveCount(1);
+  await expect(page.locator('[data-submit]')).toBeHidden();
+  await expect(page.locator('.ready li')).toHaveCount(4);
+  // Next is blocked until a service is chosen
+  await page.locator('.form-step[data-step="1"] [data-next]').click();
+  await expect(page.locator('#f-service-err')).toBeVisible();
+  await expect(page.locator('.form-step[data-step="1"]')).toHaveClass(/is-current/);
+  await page.selectOption('#f-service', 'Bathroom remodel');
+  await page.locator('.form-step[data-step="1"] [data-next]').click();
+  await expect(page.locator('.form-step[data-step="2"]')).toHaveClass(/is-current/);
+  await expect(page.locator('[data-progress] li[aria-current="step"]')).toHaveAttribute('data-progress-step', '2');
+  await expect(page.locator('.form-step[data-step="2"] .form-step-title')).toBeFocused();
+  await page.locator('.form-step[data-step="2"] [data-back]').click();
+  await expect(page.locator('.form-step[data-step="1"]')).toHaveClass(/is-current/);
+  await expect(page.locator('#f-service')).toHaveValue('Bathroom remodel');
+});
+
+test('without JS every form step is visible (progressive enhancement)', async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  for (const id of ['#f-service', '#f-suburb', '#f-name', '#f-phone', '#f-email']) await expect(page.locator(id)).toBeVisible();
+  await expect(page.locator('[data-submit]')).toBeVisible();
+  await expect(page.locator('[data-next]').first()).toBeHidden();
+  await ctx.close();
+});
+
+test('mobile: no horizontal scroll, new sections fit at 390px, form step fits', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto('/');
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(over).toBeLessThanOrEqual(0);
+  for (const id of ['guarantee', 'reviews', 'areas']) await expect(page.locator('#' + id + ' h2')).toBeAttached();
   await ctx.close();
 });

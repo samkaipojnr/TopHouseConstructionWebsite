@@ -151,6 +151,7 @@
         <li><span class="strip-k">Quotes</span> Free, no obligation</li>
         <li><span class="strip-k">Areas</span> Auckland</li>
         <li><span class="strip-k">Licence</span> [LBP number, if applicable]</li>
+        <li data-ph><span class="strip-k">Promise</span> [Workmanship guarantee, if offered]</li>
       </ul>
     </section>
 
@@ -539,6 +540,30 @@
       </div>
     </section>
 
+    <!-- GUARANTEE / CREDENTIALS (placeholders: nothing here is a claim until Cole confirms it) -->
+    <section class="guarantee theme-dark" id="guarantee" aria-labelledby="guarantee-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="label" data-reveal>Our promise</p>
+          <h2 id="guarantee-title" class="h2" data-reveal>Standing behind <span class="script">the work</span></h2>
+          <p class="section-sub" data-reveal>You should know what you're covered for before you say yes. This is where it goes.</p>
+        </header>
+        <div class="assure-grid">
+          <article class="assure" data-reveal aria-labelledby="assure-1">
+            <p class="assure-big" aria-hidden="true">[Length]</p>
+            <h3 id="assure-1" class="h5">Workmanship cover</h3>
+            <p class="confirm confirm-block" data-confirm="C54">[What the workmanship guarantee covers, what it doesn't, and that it's given in writing.] <span class="confirm-note">[Confirm: does Cole give a workmanship guarantee? If yes: how long, what it covers, and is it in writing? If not, delete this card.]</span></p>
+          </article>
+          <article class="assure" data-reveal aria-labelledby="assure-2">
+            <p class="assure-big" aria-hidden="true">[Licence]</p>
+            <h3 id="assure-2" class="h5">Licence, memberships and insurance</h3>
+            <p class="confirm confirm-block" data-confirm="C55">[LBP number and what it covers, any trade or industry memberships, and public liability insurance details.] <span class="confirm-note">[Confirm: LBP licence, memberships and insurance Cole actually holds, with numbers or names to show. Delete anything he doesn't have.]</span></p>
+          </article>
+        </div>
+        <p class="guarantee-cta" data-reveal><a class="btn btn-primary" href="#contact"><span class="btn-label">Get a free quote</span></a> <a class="btn btn-outline-light" href="tel:+6421479936"><span class="btn-label">Call Cole 021 479 936</span></a></p>
+      </div>
+    </section>
+
     <!-- GALLERY (placeholder tiles until Cole's real photos are supplied; alt text for each real photo is in data-alt) -->
     <section class="gallery theme-paper" id="gallery" aria-labelledby="gallery-title">
       <div class="wrap">
@@ -548,23 +573,84 @@
           <p class="section-sub" data-reveal>Real jobs, up close. Look at the details: board spacing, stairs, handrails and the finish.</p>
           <p class="body-copy" data-reveal>Here are some recent jobs. [Project caption intro: replace with real wording, e.g. "A few recent decks and repairs across Auckland."]</p>
         </header>
-        <ul class="gallery-grid">
-          <li class="ph ph-wide" data-reveal data-alt="[Wide view of a finished [material] deck with [feature, e.g. stairs and handrail] at a [suburb] home]"><span>[Project photo: deck]</span><small>[Project caption: what the job was, material, size if Cole is happy to share, suburb or area]</small></li>
-          <li class="ph" data-reveal data-alt="[Close-up of evenly spaced deck boards and fixings on a [material] deck]"><span>[Project photo: deck]</span><small>[Project caption: workmanship detail shown]</small></li>
-          <li class="ph" data-reveal data-alt="[Deck stairs and handrail at a [suburb] home]"><span>[Project photo: deck]</span><small>[Project caption: steps/handrail detail]</small></li>
-          <li class="ph ph-wide" data-reveal data-alt="[Before and after of a re-deck: old worn deck and the finished new deck]"><span>[Project photo: deck]</span><small>[Project caption: before/after story]</small></li>
-          <li class="ph" data-reveal data-alt="[Finished tiled bathroom with [feature, e.g. walk-in shower] in a [suburb] home]"><span>[Project photo: bathroom]</span><small>[Project caption: bathroom job and what changed]</small></li>
-          <li class="ph" data-reveal data-alt="[Repaired and painted wall, or new door/window fitted, at a [suburb] home]"><span>[Project photo: handyman repair]</span><small>[Project caption: repair job]</small></li>
-          <li class="ph" data-reveal data-alt="[Deck framing and footings before the boards go on]"><span>[Project photo: deck]</span><small>[Project caption: the part you usually don't see]</small></li>
+        <div class="filter-bar" role="group" aria-label="Filter projects" data-filter-bar hidden>
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="deck" aria-pressed="false">Decks</button>
+          <button type="button" class="filter-btn" data-filter="bathroom" aria-pressed="false">Bathrooms</button>
+          <button type="button" class="filter-btn" data-filter="repair" aria-pressed="false">Repairs</button>
+        </div>
+        <p class="filter-status sr-only" role="status" aria-live="polite" data-filter-status></p>
+        <ul class="gallery-grid" data-gallery>
+          <li data-cat="deck" class="ph ph-wide" data-reveal data-alt="[Wide view of a finished [material] deck with [feature, e.g. stairs and handrail] at a [suburb] home]"><span>[Project photo: deck]</span><small>[Project caption: what the job was, material, size if Cole is happy to share, suburb or area]</small></li>
+          <li data-cat="deck" class="ph" data-reveal data-alt="[Close-up of evenly spaced deck boards and fixings on a [material] deck]"><span>[Project photo: deck]</span><small>[Project caption: workmanship detail shown]</small></li>
+          <li data-cat="deck" class="ph" data-reveal data-alt="[Deck stairs and handrail at a [suburb] home]"><span>[Project photo: deck]</span><small>[Project caption: steps/handrail detail]</small></li>
+          <li data-cat="deck" class="ph ph-wide" data-reveal data-alt="[Before and after of a re-deck: old worn deck and the finished new deck]"><span>[Project photo: deck]</span><small>[Project caption: before/after story]</small></li>
+          <li data-cat="bathroom" class="ph" data-reveal data-alt="[Finished tiled bathroom with [feature, e.g. walk-in shower] in a [suburb] home]"><span>[Project photo: bathroom]</span><small>[Project caption: bathroom job and what changed]</small></li>
+          <li data-cat="repair" class="ph" data-reveal data-alt="[Repaired and painted wall, or new door/window fitted, at a [suburb] home]"><span>[Project photo: handyman repair]</span><small>[Project caption: repair job]</small></li>
+          <li data-cat="deck" class="ph" data-reveal data-alt="[Deck framing and footings before the boards go on]"><span>[Project photo: deck]</span><small>[Project caption: the part you usually don't see]</small></li>
         </ul>
         <p class="note" data-reveal>[Placeholder: photos of Top House Construction's completed projects go here. None have been supplied yet. Stock photos must not be shown here as "recent projects".]</p>
-        <!-- REVIEWS SLOT: keep removed until genuine reviews of Top House Construction's own work exist, used with the customer's permission (see COPY.md section 14).
-        <div class="reviews">
-          <h3 class="h4">What our customers say</h3>
-          <p>[REAL CUSTOMER REVIEWS]</p>
-          <a class="text-link" href="[Review page URL, if any]">Read more reviews</a>
+      </div>
+    </section>
+
+    <!-- REVIEWS (placeholders: no reviews of Cole's work have been supplied. Use only genuine reviews, with the customer's OK.) -->
+    <section class="reviews theme-dark" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="label" data-reveal>Reviews</p>
+          <h2 id="reviews-title" class="h2" data-reveal>What clients <span class="script">say</span></h2>
+          <p class="section-sub" data-reveal>[Review summary line, e.g. rating and number of reviews, with a link to the page it comes from. Only once real reviews exist.]</p>
+        </header>
+        <ul class="review-grid">
+          <li class="review ph-card" data-reveal>
+            <figure>
+              <blockquote><p>[Client review to come: a sentence or two about the job, in the customer's own words.]</p></blockquote>
+              <figcaption>[First name, suburb] &middot; [Job, e.g. new deck] &middot; [Source, e.g. Google review]</figcaption>
+            </figure>
+          </li>
+          <li class="review ph-card" data-reveal>
+            <figure>
+              <blockquote><p>[Client review to come: a sentence or two about the job, in the customer's own words.]</p></blockquote>
+              <figcaption>[First name, suburb] &middot; [Job, e.g. bathroom] &middot; [Source, e.g. Google review]</figcaption>
+            </figure>
+          </li>
+          <li class="review ph-card" data-reveal>
+            <figure>
+              <blockquote><p>[Client review to come: a sentence or two about the job, in the customer's own words.]</p></blockquote>
+              <figcaption>[First name, suburb] &middot; [Job, e.g. repair] &middot; [Source, e.g. Google review]</figcaption>
+            </figure>
+          </li>
+        </ul>
+        <p class="note" data-reveal>[Placeholder: no customer reviews have been supplied yet. Show only genuine reviews of Cole's own work, used with the customer's permission, and link to the page they came from (Google, Builderscrack, NoCowboys or similar). Never use made-up or borrowed reviews.]</p>
+        <p class="reviews-cta" data-reveal><a class="btn btn-primary" href="#contact"><span class="btn-label">Get a free quote</span></a> <a class="text-link" href="#gallery"><span>See recent projects</span><span aria-hidden="true"> &rarr;</span></a></p>
+      </div>
+    </section>
+
+    <!-- SERVICE AREAS -->
+    <section class="areas theme-paper" id="areas" aria-labelledby="areas-title">
+      <div class="wrap areas-grid">
+        <div class="areas-copy">
+          <p class="label" data-reveal>Where we work</p>
+          <h2 id="areas-title" class="h2" data-reveal>Across <span class="script">Auckland</span></h2>
+          <p class="section-sub" data-reveal>Cole works around Auckland. Not sure he covers your suburb? Just ask. It takes a minute.</p>
+          <div class="area-check" data-area-check data-reveal>
+            <label for="area-suburb">Your suburb</label>
+            <div class="area-check-row">
+              <input id="area-suburb" type="text" autocomplete="address-level2" placeholder="e.g. Mt Albert">
+              <button type="button" class="btn btn-dark" data-area-go><span class="btn-label">Ask about my suburb</span></button>
+            </div>
+            <p class="field-hint">This fills in your suburb on the quote form. Nothing is sent yet.</p>
+          </div>
         </div>
-        -->
+        <div class="areas-list" data-reveal>
+          <div class="confirm confirm-block" data-confirm="C56">
+            <ul class="area-chips" aria-label="Areas covered (placeholders)">
+              <li>[Area]</li><li>[Area]</li><li>[Area]</li><li>[Area]</li><li>[Area]</li><li>[Area]</li>
+            </ul>
+            <span class="confirm-note">[Confirm: which parts of Auckland Cole covers (replace each [Area] chip), and anywhere he doesn't go.]</span>
+          </div>
+          <p class="areas-call">Prefer to check by phone? Call Cole on <a class="tel-link" href="tel:+6421479936">021 479 936</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -632,6 +718,16 @@
             <a class="btn btn-primary btn-lg" href="tel:+6421479936"><span class="btn-label">Call Cole 021 479 936</span></a>
             <p class="contact-call-note">Prefer to talk? Cole's happy to chat.</p>
           </div>
+          <div class="ready" data-reveal>
+            <h3 class="h5">Handy to have ready</h3>
+            <ul class="tick-list tick-list-sm">
+              <li>Roughly how big (length and width)</li>
+              <li>How high off the ground, for a deck</li>
+              <li>New, or replacing an old one</li>
+              <li>A photo or two of the space, if you have them</li>
+            </ul>
+            <p class="ready-note">Not sure about any of it? Just say so. A rough idea is plenty.</p>
+          </div>
           <dl class="contact-details" data-reveal>
             <div><dt>Phone</dt><dd><a class="tel-link" href="tel:+6421479936">021 479 936</a></dd></div>
             <div><dt>Email</dt><dd>[Email address]</dd></div>
@@ -651,38 +747,18 @@
           </div>
 
           <form id="quote-form" novalidate aria-describedby="form-hint">
-            <p id="form-hint" class="form-hint">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+            <ol class="form-progress" data-progress aria-label="Quote form progress" hidden>
+              <li data-progress-step="1"><span class="fp-num" aria-hidden="true">1</span><span class="fp-text">Project</span></li>
+              <li data-progress-step="2"><span class="fp-num" aria-hidden="true">2</span><span class="fp-text">Details</span></li>
+              <li data-progress-step="3"><span class="fp-num" aria-hidden="true">3</span><span class="fp-text">Contact</span></li>
+            </ol>
+            <p id="form-hint" class="form-hint">Three quick steps. Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
 
             <div id="form-errors" class="form-alert" role="alert" tabindex="-1" hidden></div>
 
-            <div class="field">
-              <label for="f-name">Your name <span aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Jane Smith" aria-describedby="f-name-err">
-              <p class="field-error" id="f-name-err" hidden></p>
-            </div>
+            <fieldset class="form-step is-current" data-step="1">
+              <legend class="form-step-title" tabindex="-1"><span class="step-kicker">Step 1 of 3</span> Your project</legend>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="f-phone">Phone <span aria-hidden="true">*</span></label>
-                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="e.g. 021 123 456" aria-describedby="f-phone-hint f-phone-err">
-                <p class="field-hint" id="f-phone-hint">The quickest way to reach you.</p>
-                <p class="field-error" id="f-phone-err" hidden></p>
-              </div>
-              <div class="field">
-                <label for="f-email">Email <span aria-hidden="true">*</span></label>
-                <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="e.g. jane@example.com" aria-describedby="f-email-hint f-email-err">
-                <p class="field-hint" id="f-email-hint">We'll send your quote here.</p>
-                <p class="field-error" id="f-email-err" hidden></p>
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="f-suburb">Suburb</label>
-                <input id="f-suburb" name="suburb" type="text" autocomplete="address-level2" placeholder="e.g. Mt Albert" aria-describedby="f-suburb-hint f-suburb-err">
-                <p class="field-hint" id="f-suburb-hint">So we know you're in our area.</p>
-                <p class="field-error" id="f-suburb-err" hidden></p>
-              </div>
               <div class="field">
                 <label for="f-service">What do you need? <span aria-hidden="true">*</span></label>
                 <select id="f-service" name="service" required aria-describedby="f-service-err">
@@ -694,9 +770,7 @@
                 </select>
                 <p class="field-error" id="f-service-err" hidden></p>
               </div>
-            </div>
 
-            <div class="field-row">
               <div class="field" id="field-decktype" hidden>
                 <label for="f-decktype">Is this a new deck or a replacement? <span class="optional">(optional)</span></label>
                 <select id="f-decktype" name="deck_type">
@@ -706,6 +780,7 @@
                   <option>Not sure</option>
                 </select>
               </div>
+
               <div class="field">
                 <label for="f-start">When would you like to start? <span class="optional">(optional)</span></label>
                 <select id="f-start" name="start_when">
@@ -716,30 +791,99 @@
                   <option>Not sure</option>
                 </select>
               </div>
-            </div>
 
-            <div class="field">
-              <label for="f-details">Tell us about the job</label>
-              <textarea id="f-details" name="details" rows="5" placeholder="e.g. Replacing an old 6 m x 4 m deck. Boards are soft in places. Hoping to start in the new year." aria-describedby="f-details-hint f-details-err"></textarea>
-              <p class="field-hint" id="f-details-hint">The size, what you'd like done and when. For a deck: new or replacing an old one, roughly how big and how high, and your preferred material if you have one. If you're not sure, just say so.</p>
-              <p class="field-error" id="f-details-err" hidden></p>
-            </div>
+              <div class="field">
+                <label for="f-first">How would you like to start? <span class="optional">(optional)</span></label>
+                <select id="f-first" name="first_step" aria-describedby="f-first-note">
+                  <option value="">No preference</option>
+                  <option>Talk it through on the phone first</option>
+                  <option>Cole looks at the site</option>
+                  <option>Quote from my details and photos</option>
+                </select>
+                <p class="field-hint" id="f-first-note"><span class="confirm confirm-only" data-confirm="C57"><span class="confirm-note">[Confirm: which of these Cole offers (phone chat, site visit, quote from photos). Delete any he doesn't.]</span></span></p>
+              </div>
 
-            <div class="field" id="field-photo" hidden>
-              <label for="f-photo">Add a photo (optional)</label>
-              <input id="f-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="f-photo-hint f-photo-err">
-              <p class="field-hint" id="f-photo-hint">A photo of your deck or space helps a lot. JPG, PNG or WebP, up to <span data-max-mb>5</span> MB.</p>
-              <p class="field-error" id="f-photo-err" hidden></p>
-            </div>
+              <div class="form-nav">
+                <button class="btn btn-primary btn-lg" type="button" data-next><span class="btn-label">Next: the details</span></button>
+              </div>
+            </fieldset>
 
-            <!-- Honeypot: real people never see or fill this. Name is set by js/form.js to suit the provider. -->
-            <div class="hp" aria-hidden="true">
-              <label for="f-hp">Leave this field empty</label>
-              <input id="f-hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
-            </div>
+            <fieldset class="form-step" data-step="2">
+              <legend class="form-step-title" tabindex="-1"><span class="step-kicker">Step 2 of 3</span> The details</legend>
 
-            <button class="btn btn-primary btn-lg btn-block" type="submit" data-submit><span class="btn-label">Get my free quote</span></button>
-            <p class="form-privacy">Free quote. <span class="confirm confirm-only" data-confirm="C50"><span class="confirm-note">[Confirm: no obligation]</span></span> We only use your details to reply to your request. Cole will get back to you <span class="confirm confirm-only" data-confirm="C51"><span class="confirm-note">[Confirm: how quickly he replies, e.g. &quot;within one working day&quot;; or leave the timeframe out]</span></span>.</p>
+              <div class="field">
+                <label for="f-suburb">Suburb</label>
+                <input id="f-suburb" name="suburb" type="text" autocomplete="address-level2" placeholder="e.g. Mt Albert" aria-describedby="f-suburb-hint f-suburb-err">
+                <p class="field-hint" id="f-suburb-hint">So we know you're in our area.</p>
+                <p class="field-error" id="f-suburb-err" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="f-details">Tell us about the job</label>
+                <textarea id="f-details" name="details" rows="5" placeholder="e.g. Replacing an old 6 m x 4 m deck. Boards are soft in places. Hoping to start in the new year." aria-describedby="f-details-hint f-details-err"></textarea>
+                <p class="field-hint" id="f-details-hint">The size, what you'd like done and when. For a deck: new or replacing an old one, roughly how big and how high, and your preferred material if you have one. If you're not sure, just say so.</p>
+                <p class="field-error" id="f-details-err" hidden></p>
+              </div>
+
+              <div class="field" id="field-photo" hidden>
+                <label for="f-photo">Add a photo (optional)</label>
+                <input id="f-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="f-photo-hint f-photo-err">
+                <p class="field-hint" id="f-photo-hint">A photo of your deck or space helps a lot. JPG, PNG or WebP, up to <span data-max-mb>5</span> MB.</p>
+                <p class="field-error" id="f-photo-err" hidden></p>
+              </div>
+
+              <div class="form-nav">
+                <button class="btn btn-outline-dark" type="button" data-back><span class="btn-label">Back</span></button>
+                <button class="btn btn-primary btn-lg" type="button" data-next><span class="btn-label">Next: your contact details</span></button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-step" data-step="3">
+              <legend class="form-step-title" tabindex="-1"><span class="step-kicker">Step 3 of 3</span> How can we reach you?</legend>
+
+              <div class="field">
+                <label for="f-name">Your name <span aria-hidden="true">*</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Jane Smith" aria-describedby="f-name-err">
+                <p class="field-error" id="f-name-err" hidden></p>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-phone">Phone <span aria-hidden="true">*</span></label>
+                  <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="e.g. 021 123 456" aria-describedby="f-phone-hint f-phone-err">
+                  <p class="field-hint" id="f-phone-hint">The quickest way to reach you.</p>
+                  <p class="field-error" id="f-phone-err" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-email">Email <span aria-hidden="true">*</span></label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="e.g. jane@example.com" aria-describedby="f-email-hint f-email-err">
+                  <p class="field-hint" id="f-email-hint">We'll send your quote here.</p>
+                  <p class="field-error" id="f-email-err" hidden></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-contact">Best way to reach you <span class="optional">(optional)</span></label>
+                <select id="f-contact" name="contact_method">
+                  <option value="">No preference</option>
+                  <option>Phone call</option>
+                  <option>Text message</option>
+                  <option>Email</option>
+                </select>
+              </div>
+
+              <!-- Honeypot: real people never see or fill this. Name is set by js/form.js to suit the provider. -->
+              <div class="hp" aria-hidden="true">
+                <label for="f-hp">Leave this field empty</label>
+                <input id="f-hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="form-nav form-nav-final">
+                <button class="btn btn-outline-dark" type="button" data-back><span class="btn-label">Back</span></button>
+                <button class="btn btn-primary btn-lg" type="submit" data-submit><span class="btn-label">Get my free quote</span></button>
+              </div>
+              <p class="form-privacy">Free quote. <span class="confirm confirm-only" data-confirm="C50"><span class="confirm-note">[Confirm: no obligation]</span></span> We only use your details to reply to your request. Cole will get back to you <span class="confirm confirm-only" data-confirm="C51"><span class="confirm-note">[Confirm: how quickly he replies, e.g. &quot;within one working day&quot;; or leave the timeframe out]</span></span>.</p>
+            </fieldset>
           </form>
         </div>
       </div>

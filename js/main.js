@@ -107,6 +107,44 @@
     });
   });
 
+  /* Gallery filter: shown only when JS runs. Real photos will carry data-cat (deck, bathroom, repair). */
+  var filterBar = document.querySelector("[data-filter-bar]");
+  var galleryList = document.querySelector("[data-gallery]");
+  if (filterBar && galleryList) {
+    filterBar.hidden = false;
+    var filterStatus = document.querySelector("[data-filter-status]");
+    var names = { all: "all projects", deck: "decks", bathroom: "bathrooms", repair: "repairs" };
+    filterBar.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      var f = btn.getAttribute("data-filter");
+      var shown = 0;
+      filterBar.querySelectorAll("[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      galleryList.querySelectorAll("[data-cat]").forEach(function (li) {
+        var on = f === "all" || li.getAttribute("data-cat") === f;
+        li.hidden = !on;
+        if (on) { shown++; li.classList.add("is-in"); }
+      });
+      if (filterStatus) filterStatus.textContent = "Showing " + shown + " " + (shown === 1 ? "placeholder" : "placeholders") + " for " + names[f] + ".";
+    });
+  }
+
+  /* Service area check: copies the suburb into the quote form and jumps there. Sends nothing. */
+  var areaGo = document.querySelector("[data-area-go]");
+  var areaInput = document.getElementById("area-suburb");
+  if (areaGo && areaInput) {
+    var goQuote = function () {
+      var target = document.getElementById("f-suburb");
+      if (target) target.value = areaInput.value.trim();
+      var contact = document.getElementById("contact");
+      if (contact) contact.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      var first = document.getElementById("f-service");
+      if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, reduced ? 0 : 400);
+    };
+    areaGo.addEventListener("click", goQuote);
+    areaInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); goQuote(); } });
+  }
+
   /* Materials: three cards side by side on wide screens; an ARIA tablist (arrow keys, Home/End) on small screens. */
   document.querySelectorAll("[data-tabs]").forEach(function (box) {
     var list = box.querySelector("[data-tablist]");

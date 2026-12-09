@@ -70,6 +70,32 @@
   }
   var rules = validators();
 
+  /* Multi-step: progressive enhancement. Without JS every step shows at once and the form still submits. */
+  var steps = Array.prototype.slice.call(form.querySelectorAll(".form-step"));
+  var progress = form.querySelector("[data-progress]");
+  var stepKeys = { 1: ["service"], 2: ["photo"], 3: ["name", "phone", "email"] };
+  var current = 1;
+  function showStep(n, focusTitle) {
+    current = n;
+    steps.forEach(function (st, i) {
+      var on = i + 1 === n;
+      st.classList.toggle("is-current", on);
+    });
+    if (progress) {
+      Array.prototype.forEach.call(progress.children, function (li, i) {
+        li.classList.toggle("is-done", i + 1 < n);
+        if (i + 1 === n) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+      });
+    }
+    if (focusTitle) {
+      var t = steps[n - 1].querySelector(".form-step-title");
+      if (t) { t.focus(); if (t.scrollIntoView) t.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+    }
+  }
+  form.classList.add("is-multistep");
+  if (progress) progress.hidden = false;
+  showStep(1, false);
+
   function setError(key, msg) {
     var f = fields[key];
     if (!f || !f.el) return;
@@ -92,6 +118,33 @@
     });
     return problems;
   }
+
+  function validateStep(n) {
+    var problems = [];
+    (stepKeys[n] || []).forEach(function (key) {
+      var f = fields[key];
+      if (!f.el) return;
+      var msg = rules[key](key === "photo" ? "" : f.el.value);
+      setError(key, msg);
+      if (msg) problems.push({ key: key, msg: msg });
+    });
+    return problems;
+  }
+  function stepOf(key) {
+    for (var n = 1; n <= 3; n++) if (stepKeys[n].indexOf(key) > -1) return n;
+    return 1;
+  }
+  function goNext() {
+    var problems = validateStep(current);
+    if (problems.length) { fields[problems[0].key].el.focus(); return false; }
+    clearAlert();
+    showStep(Math.min(3, current + 1), true);
+    return true;
+  }
+  form.querySelectorAll("[data-next]").forEach(function (b) { b.addEventListener("click", goNext); });
+  form.querySelectorAll("[data-back]").forEach(function (b) {
+    b.addEventListener("click", function () { clearAlert(); showStep(Math.max(1, current - 1), true); });
+  });
 
   /* Live re-validation once a field has been flagged */
   Object.keys(fields).forEach(function (key) {
@@ -131,6 +184,7 @@
   }
 
   function showSuccess() {
+    showStep(1, false);
     form.hidden = true;
     success.hidden = false;
     success.focus();
@@ -140,7 +194,15 @@
     e.preventDefault();
     clearAlert();
 
+    if (current < 3) { goNext(); return; }
+
     var problems = validateAll();
+    var early = problems.filter(function (p) { return stepOf(p.key) < current; });
+    if (early.length) {
+      showStep(stepOf(early[0].key), true);
+      fields[early[0].key].el.focus();
+      return;
+    }
     if (problems.length) {
       var list = problems.map(function (p) {
         return '<li><a href="#' + fields[p.key].el.id + '">' + esc(fields[p.key].label) + ": " + esc(p.msg) + "</a></li>";
@@ -186,6 +248,7 @@
   var resetBtn = document.querySelector("[data-form-reset]");
   if (resetBtn) resetBtn.addEventListener("click", function () {
     success.hidden = true; form.hidden = false; form.reset(); clearAlert();
-    fields.name.el.focus();
+    showStep(1, false);
+    fields.service.el.focus();
   });
 })();

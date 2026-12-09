@@ -290,7 +290,10 @@ body.menu-open .site-header { z-index: 1600; }
 .strip { padding-block: 1.25rem; }
 .strip-list { display: grid; gap: 0.5rem; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); font-size: 0.9375rem; }
 .strip-k { display: inline-block; min-width: 4.5rem; margin-right: 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); }
-@media (min-width: 768px) { .strip-list { grid-template-columns: repeat(3, auto); justify-content: space-between; } }
+@media (min-width: 640px) { .strip-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 2rem; } }
+@media (min-width: 1100px) { .strip-list { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0.5rem 1.5rem; } }
+/* From 700px the curved intro section is pulled up 5rem. Pad the strip so its text sits above that overlap. */
+@media (min-width: 700px) { .strip { padding-bottom: calc(5rem + 1.5rem); } }
 
 /* Intro with arch */
 .intro { margin-top: 0; padding-block: var(--section-y); }
@@ -349,6 +352,7 @@ body.menu-open .site-header { z-index: 1600; }
 .gallery-grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
 .ph { aspect-ratio: 1; display: grid; place-items: center; text-align: center; padding: 1rem; background: var(--grey-100); border: 2px dashed var(--grey-400); color: var(--grey-600); font-weight: 700; font-size: 0.9375rem; }
 .ph-wide { grid-column: span 2; aspect-ratio: 2 / 1; }
+.ph[hidden] { display: none; }
 .ph:last-child { grid-column: span 2; aspect-ratio: 2 / 1; }
 @media (min-width: 800px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } .ph-wide { grid-column: span 2; } .ph:last-child { grid-column: auto; aspect-ratio: 1; } }
 
@@ -545,3 +549,80 @@ body.menu-open .site-header { z-index: 1600; }
   .hero-media img { transform: none; }
   .scroll-cue::after { animation: none; }
 }
+
+
+/* ===== Added 10 Dec 2026: features borrowed (as ideas, not copy) from competitor deck sites ===== */
+
+/* Guarantee / credentials */
+.assure-grid { display: grid; gap: 1.25rem; }
+@media (min-width: 800px) { .assure-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
+.assure { background: var(--card); color: var(--card-fg); border: 1px solid var(--line); border-top: 4px solid var(--orange); padding: clamp(1.5rem, 3vw, 2.25rem); display: grid; gap: 0.9rem; align-content: start; }
+.assure-big { font: 400 clamp(2.75rem, 2rem + 3vw, 4.5rem)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.02em; color: var(--orange); }
+.assure .confirm { color: var(--card-fg); }
+.guarantee-cta, .reviews-cta { margin-top: clamp(2rem, 4vw, 3rem); display: flex; flex-wrap: wrap; gap: 0.9rem 1.5rem; align-items: center; }
+@media (max-width: 559px) { .guarantee-cta .btn, .reviews-cta .btn { width: 100%; } }
+
+/* Gallery filter */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+.filter-bar[hidden] { display: none; }
+.filter-btn { min-height: 2.75rem; padding: 0.5rem 1.25rem; font: 700 0.9375rem var(--font-body); color: var(--navy-900); background: transparent; border: 2px solid var(--navy-900); border-radius: 999px; cursor: pointer; transition: background var(--dur-s) var(--ease-out), color var(--dur-s) var(--ease-out); }
+.filter-btn:hover { background: var(--grey-200); }
+.filter-btn[aria-pressed="true"] { background: var(--navy-900); color: var(--white); }
+.filter-btn:focus-visible { outline-color: var(--navy-900); }
+
+/* Reviews (placeholders) */
+.review-grid { display: grid; gap: 1.25rem; }
+@media (min-width: 800px) { .review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
+.review { background: var(--card); color: var(--card-fg); border: 2px dashed var(--grey-300); padding: clamp(1.5rem, 3vw, 2rem); }
+.review figure { display: grid; gap: 1.1rem; height: 100%; align-content: space-between; }
+.review blockquote p { font-size: 1.125rem; line-height: 1.55; color: var(--card-fg); }
+.review figcaption { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.02em; color: var(--card-muted); }
+.reviews .note { color: var(--grey-300); }
+
+/* Service areas */
+.areas-grid { display: grid; gap: 2.5rem; }
+@media (min-width: 900px) { .areas-grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; } }
+.areas-copy { display: grid; gap: 1.25rem; align-content: start; }
+.area-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.area-chips li { padding: 0.55rem 1.1rem; background: var(--white); color: var(--navy-900); border: 2px solid var(--navy-900); border-radius: 999px; font-weight: 700; }
+.areas-list .confirm-block { display: grid; gap: 0.9rem; }
+.areas-call { margin-top: 1.5rem; color: var(--fg); }
+.area-check { display: none; }
+.js .area-check { display: grid; gap: 0.5rem; margin-top: 0.5rem; max-width: 32rem; }
+.area-check label { font-weight: 700; font-size: 0.9375rem; }
+.area-check-row { display: grid; gap: 0.75rem; }
+@media (min-width: 560px) { .area-check-row { grid-template-columns: minmax(0, 1fr) auto; } }
+.area-check input { width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem; font: 400 1rem var(--font-body); color: var(--navy-900); background: var(--white); border: 2px solid var(--grey-400); border-radius: 4px; }
+.area-check input:focus-visible { border-color: var(--navy-900); outline: 3px solid var(--orange); outline-offset: 1px; }
+.area-check .field-hint { color: var(--grey-600); }
+
+/* "Handy to have ready" (contact column, navy background) */
+.ready { display: grid; gap: 0.6rem; margin-top: 0.5rem; padding: 1.25rem 1.5rem; border-left: 3px solid var(--orange); background: rgb(255 255 255 / 0.06); max-width: 28rem; }
+.ready .tick-list li { color: var(--grey-50); }
+.ready .tick-list li::before { border-color: var(--orange); }
+.ready-note { font-size: 0.9375rem; color: var(--grey-300); }
+
+/* Multi-step quote form */
+.form-step { border: 0; padding: 0; margin: 0; min-width: 0; }
+.form-step-title { display: block; padding: 0; margin: 0 0 1.25rem; font: 400 var(--fs-h5)/1.2 var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; color: var(--navy-900); }
+.form-step-title:focus { outline: none; }
+.form-step-title:focus-visible { outline: 3px solid var(--navy-900); outline-offset: 4px; }
+.step-kicker { display: block; margin-bottom: 0.35rem; font: 700 var(--fs-label)/1.2 var(--font-body); letter-spacing: 0.22em; color: var(--orange-deep); }
+.form-progress { display: none; }
+.form-progress:not([hidden]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.5rem; padding: 0; counter-reset: none; }
+.form-progress li { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.6rem; border-top: 4px solid var(--grey-300); font-size: 0.875rem; font-weight: 700; color: var(--grey-600); }
+.form-progress li.is-done { border-top-color: var(--navy-900); color: var(--navy-900); }
+.form-progress li[aria-current="step"] { border-top-color: var(--orange); color: var(--navy-900); }
+.fp-num { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--grey-200); color: var(--navy-900); font-size: 0.8125rem; }
+.form-progress li[aria-current="step"] .fp-num { background: var(--orange); }
+.form-progress li.is-done .fp-num { background: var(--navy-900); color: var(--white); }
+.form-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+.form-nav .btn { flex: 1 1 auto; }
+.form-nav-final .btn[type="submit"] { flex: 2 1 14rem; }
+.form-nav .btn-outline-dark { flex: 0 0 auto; }
+/* Only the multi-step JS hides steps and swaps buttons; without JS all three steps show and submit works */
+.form-step [data-next], .form-step [data-back] { display: none; }
+.is-multistep .form-step:not(.is-current) { display: none; }
+.is-multistep .form-step [data-next], .is-multistep .form-step [data-back] { display: inline-flex; }
+.form-card .btn-outline-dark { --btn-border: var(--navy-900); }
+.review blockquote { margin: 0; }
