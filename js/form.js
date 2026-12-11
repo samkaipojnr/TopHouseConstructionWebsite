@@ -5,6 +5,9 @@
   var form = document.getElementById("quote-form");
   if (!form) return;
 
+  /* JS does its own accessible validation; without JS the browser's built-in checks run (the HTML has required attributes). */
+  form.noValidate = true;
+
   var success = document.getElementById("form-success");
   var alertBox = document.getElementById("form-errors");
   var submitBtn = form.querySelector("[data-submit]");
@@ -43,8 +46,16 @@
     phone: { el: document.getElementById("f-phone"), err: document.getElementById("f-phone-err"), label: "Phone" },
     email: { el: document.getElementById("f-email"), err: document.getElementById("f-email-err"), label: "Email" },
     service: { el: document.getElementById("f-service"), err: document.getElementById("f-service-err"), label: "What do you need?" },
-    photo: { el: photoInput, err: document.getElementById("f-photo-err"), label: "Photo" }
+    photo: { el: photoInput, err: document.getElementById("f-photo-err"), label: "Photo" },
+    consent: { el: document.getElementById("f-consent"), err: document.getElementById("f-consent-err"), label: "Privacy Policy and Terms" }
   };
+  /* Current value of a field: checkboxes give true/false, the photo is checked separately */
+  function val(key) {
+    var el = fields[key].el;
+    if (key === "photo") return "";
+    if (el.type === "checkbox") return el.checked;
+    return el.value;
+  }
 
   function validators() {
     var v = {};
@@ -59,6 +70,7 @@
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.trim()) ? "" : "That email doesn't look right. Please check it.";
     };
     v.service = function (x) { return x ? "" : "Please choose what you need."; };
+    v.consent = function (checked) { return checked ? "" : "Please tick the box to agree to our Privacy Policy and Terms & Conditions, so we can reply to your request."; };
     v.photo = function () {
       if (!cfg.enableFileUpload || !photoInput || !photoInput.files || !photoInput.files[0]) return "";
       var f = photoInput.files[0];
@@ -73,7 +85,8 @@
   /* Multi-step: progressive enhancement. Without JS every step shows at once and the form still submits. */
   var steps = Array.prototype.slice.call(form.querySelectorAll(".form-step"));
   var progress = form.querySelector("[data-progress]");
-  var stepKeys = { 1: ["service"], 2: ["photo"], 3: ["name", "phone", "email"] };
+  var stepKeys = { 1: ["service"], 2: ["photo"], 3: ["name", "phone", "email", "consent"] };
+  var stepStatus = form.querySelector("[data-step-status]");
   var current = 1;
   function showStep(n, focusTitle) {
     current = n;
@@ -89,6 +102,8 @@
     }
     if (focusTitle) {
       var t = steps[n - 1].querySelector(".form-step-title");
+      /* Announce the new step for screen readers, then move focus to its heading (legend) */
+      if (stepStatus && t) stepStatus.textContent = t.textContent.replace(/\s+/g, " ").trim() + ".";
       if (t) { t.focus(); if (t.scrollIntoView) t.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
     }
   }
@@ -111,8 +126,7 @@
     Object.keys(fields).forEach(function (key) {
       var f = fields[key];
       if (!f.el) return;
-      var value = key === "photo" ? "" : f.el.value;
-      var msg = rules[key](value);
+      var msg = rules[key](val(key));
       setError(key, msg);
       if (msg) problems.push({ key: key, msg: msg });
     });
@@ -124,7 +138,7 @@
     (stepKeys[n] || []).forEach(function (key) {
       var f = fields[key];
       if (!f.el) return;
-      var msg = rules[key](key === "photo" ? "" : f.el.value);
+      var msg = rules[key](val(key));
       setError(key, msg);
       if (msg) problems.push({ key: key, msg: msg });
     });
@@ -150,12 +164,13 @@
   Object.keys(fields).forEach(function (key) {
     var f = fields[key];
     if (!f.el) return;
-    var ev = key === "service" || key === "photo" ? "change" : "input";
+    var isCheck = f.el.type === "checkbox";
+    var ev = key === "service" || key === "photo" || isCheck ? "change" : "input";
     f.el.addEventListener(ev, function () {
-      if (f.el.getAttribute("aria-invalid") === "true") setError(key, rules[key](key === "photo" ? "" : f.el.value));
+      if (f.el.getAttribute("aria-invalid") === "true") setError(key, rules[key](val(key)));
     });
     f.el.addEventListener("blur", function () {
-      if (f.el.value || f.el.getAttribute("aria-invalid") === "true") setError(key, rules[key](key === "photo" ? "" : f.el.value));
+      if ((!isCheck && f.el.value) || f.el.getAttribute("aria-invalid") === "true") setError(key, rules[key](val(key)));
     });
   });
 
@@ -164,6 +179,13 @@
     alertBox.hidden = false;
     if (focus) alertBox.focus();
   }
+  /* Links in the error summary move keyboard focus straight to the field */
+  alertBox.addEventListener("click", function (e) {
+    var a = e.target.closest("a[href^='#']");
+    if (!a) return;
+    var target = document.getElementById(a.getAttribute("href").slice(1));
+    if (target) { e.preventDefault(); target.focus(); }
+  });
   function clearAlert() { alertBox.hidden = true; alertBox.innerHTML = ""; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 

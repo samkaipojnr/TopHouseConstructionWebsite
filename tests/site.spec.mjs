@@ -191,8 +191,9 @@ test('confirm placeholders match CONFIRM-LIST.md and are visibly marked', async 
   await page.goto('/');
   const md = readFileSync(new URL('../CONFIRM-LIST.md', import.meta.url), 'utf8');
   const listed = [...md.matchAll(/^\| (C\d{2}) \|/gm)].map((m) => m[1])
-    // C01-C04 were taken off the page at Sam's request (2026-12-08) but stay on the list for Cole
-    .filter((id) => !['C01', 'C02', 'C03', 'C04'].includes(id));
+    // C01-C04 were taken off the page at Sam's request (2026-12-08) but stay on the list for Cole.
+    // C52/C53 (LBP, company name/NZBN) became plain placeholders in the footer "Website details" block (2026-12-12).
+    .filter((id) => !['C01', 'C02', 'C03', 'C04', 'C52', 'C53'].includes(id));
   const onPage = await page.evaluate(() => [...document.querySelectorAll('[data-confirm]')].map((e) => e.dataset.confirm));
   expect(listed.length).toBeGreaterThan(0);
   expect([...onPage].sort()).toEqual([...listed].sort());

@@ -37,6 +37,7 @@ async function fillValid(page) {
   await page.fill('#f-name', 'Test Person');
   await page.fill('#f-phone', '021 123 4567');
   await page.fill('#f-email', 'test@example.com');
+  await page.check('#f-consent');
 }
 
 test('shows accessible errors for an empty submit and posts nothing', async ({ page }) => {
@@ -165,6 +166,7 @@ test('photo upload field appears when enabled and is validated', async ({ page }
   await page.fill('#f-name', 'Test Person');
   await page.fill('#f-phone', '021 123 4567');
   await page.fill('#f-email', 'test@example.com');
+  await page.check('#f-consent');
   await page.click('[data-submit]');
   await expect(page.locator('#form-success')).toBeVisible();
 });
