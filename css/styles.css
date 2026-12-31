@@ -168,7 +168,7 @@ main > section:not(.hero):not(.strip):not(.intro) { padding-block: var(--section
 .site-header { position: fixed; inset: 0 0 auto 0; z-index: 1200; pointer-events: none; }
 .site-header > * { pointer-events: auto; }
 .logo-link {
-  position: absolute; top: 0.7rem; left: 0.75rem; display: block; width: 6.25rem; line-height: 0;
+  position: absolute; top: 0.7rem; left: 0.75rem; display: block; width: 5.15rem; line-height: 0;
 }
 .js .logo-link { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--dur-s) var(--ease-out), visibility var(--dur-s), transform var(--dur-m) var(--ease-out), filter var(--dur-s) var(--ease-out); }
 .js .site-header.is-scrolled .logo-link,
@@ -199,7 +199,7 @@ main > section:not(.hero):not(.strip):not(.intro) { padding-block: var(--section
 .menu-toggle:focus-visible { outline-color: var(--orange); }
 
 @media (min-width: 992px) {
-  .logo-link { top: 1.35rem; left: var(--gutter); width: 9.75rem; }
+  .logo-link { top: 1.35rem; left: var(--gutter); width: 8rem; }
   .mobile-bar { display: none; }
   .site-nav {
     display: flex; flex-direction: column; align-items: flex-end; gap: 0.9rem;
