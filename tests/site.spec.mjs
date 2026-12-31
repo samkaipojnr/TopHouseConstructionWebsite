@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 
-const H1 = 'Auckland deck builders: built properly, quoted clearly';
+const H1 = 'Quality Construction Services Across Auckland';
 const ORDER = ['hero', 'intro', 'services', 'why', 'deck-repair', 'quote-includes', 'materials', 'bathrooms', 'one-person', 'process', 'guarantee', 'gallery', 'reviews', 'areas', 'faq', 'contact'];
 
 test('phone link and CTAs are present', async ({ page }) => {
