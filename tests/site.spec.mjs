@@ -91,39 +91,52 @@ test('service links pre-select the service', async ({ page }) => {
   await expect(page.locator('#f-service')).toHaveValue('Bathroom remodel');
 });
 
-test('header is panel-free, buttons sit above the links, corner logo appears after scroll', async ({ page }) => {
+test('desktop header is a horizontal top bar and turns solid navy after scroll', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const logo = page.locator('.logo-link');
   const nav = page.locator('.site-nav');
-  const logoBg = await logo.evaluate((e) => getComputedStyle(e).backgroundColor);
-  const navBg = await nav.evaluate((e) => getComputedStyle(e).backgroundColor);
-  expect(['rgba(0, 0, 0, 0)', 'transparent']).toContain(logoBg);
-  expect(['rgba(0, 0, 0, 0)', 'transparent']).toContain(navBg);
-  const order = await nav.evaluate((e) => [...e.children].map((c) => c.className || c.tagName.toLowerCase()));
-  expect(order[0]).toContain('nav-actions');
-  expect(order[1]).toBe('ul');
-  await expect(logo).toHaveCSS('opacity', '0');
+  await expect(logo).toBeVisible();
+  await expect(nav).toBeVisible();
+  const layout = await page.evaluate(() => {
+    const logoBox = document.querySelector('.logo-link').getBoundingClientRect();
+    const navBox = document.querySelector('.site-nav').getBoundingClientRect();
+    const links = document.querySelector('.site-nav ul').getBoundingClientRect();
+    const actions = document.querySelector('.nav-actions').getBoundingClientRect();
+    const bar = document.querySelector('.header-bar').getBoundingClientRect();
+    return {
+      logoLeft: logoBox.left,
+      linksLeft: links.left,
+      actionsLeft: actions.left,
+      barHeight: bar.height,
+      navTop: navBox.top,
+      wrapped: links.height > 48 || actions.height > 56,
+    };
+  });
+  expect(layout.logoLeft).toBeLessThan(layout.linksLeft);
+  expect(layout.linksLeft).toBeLessThan(layout.actionsLeft);
+  expect(layout.navTop).toBeLessThan(80);
+  expect(layout.wrapped).toBe(false);
   await page.evaluate(() => { const el = document.getElementById('services'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 20); });
   await page.waitForTimeout(400);
   await expect(page.locator('[data-header]')).toHaveClass(/is-scrolled/);
-  await expect(logo).toHaveCSS('opacity', '1');
-  await expect(page.locator('[data-header]')).toHaveAttribute('data-on', 'light');
-  await expect(page.locator('.logo-on-light')).toBeVisible();
+  const scrolledBg = await page.locator('[data-header]').evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(scrolledBg).toMatch(/^rgba\(18, 29, 64, 0\.9[0-9]+\)$/);
+  const heading = await page.locator('#services h2, #services .h2').first().evaluate((e) => e.getBoundingClientRect().top);
+  const barBottom = await page.locator('.site-header').evaluate((e) => e.getBoundingClientRect().bottom);
+  expect(heading).toBeGreaterThan(barBottom);
 });
 
-test('mobile logo has no navy tile and is hidden at the top of the page', async ({ browser }) => {
+test('mobile header keeps the compact quote, call and menu controls', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   await page.goto('/');
-  const logo = page.locator('.logo-link');
-  const bg = await logo.evaluate((e) => getComputedStyle(e).backgroundColor);
-  expect(['rgba(0, 0, 0, 0)', 'transparent']).toContain(bg);
-  await expect(logo).toHaveCSS('opacity', '0');
+  await expect(page.locator('.logo-link')).toBeVisible();
+  await expect(page.locator('.site-nav')).toBeHidden();
+  await expect(page.locator('.mobile-bar')).toBeVisible();
   await page.evaluate(() => { const el = document.getElementById('services'); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 20); });
   await page.waitForTimeout(400);
-  await expect(page.locator('[data-header]')).toHaveAttribute('data-on', 'light');
-  await expect(page.locator('.logo-on-light')).toBeVisible();
+  await expect(page.locator('[data-header]')).toHaveClass(/is-scrolled/);
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(sw).toBeLessThanOrEqual(390);
   await ctx.close();

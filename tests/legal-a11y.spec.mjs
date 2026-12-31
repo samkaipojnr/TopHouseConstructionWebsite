@@ -270,38 +270,39 @@ test('legal page mobile menu opens and closes with Escape', async ({ browser }) 
   await ctx.close();
 });
 
-for (const w of [992, 1200, 1440, 1920]) {
-  test(`the fixed side nav does not overlap the form card at ${w}px`, async ({ browser }) => {
+for (const w of [1024, 1280, 1440, 1920]) {
+  test(`the top bar does not cover the form card at ${w}px`, async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
     const page = await ctx.newPage();
     await page.goto('/');
     await settle(page);
     for (const step of [1, 3]) {
       if (step === 3) { await toStep(page, 3); }
-      await page.evaluate(() => { const el = document.querySelector('.form-card'); window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 30); });
+      await page.locator('#contact').evaluate((el) => el.scrollIntoView());
       await page.waitForTimeout(300);
       const r = await page.evaluate(() => {
-        const n = document.querySelector('.site-nav').getBoundingClientRect();
+        const bar = document.querySelector('.site-header').getBoundingClientRect();
         const f = document.querySelector('.form-card').getBoundingClientRect();
-        return { navLeft: n.left, formRight: f.right, formLeft: f.left };
+        const title = document.querySelector('#contact-title').getBoundingClientRect();
+        return { barBottom: bar.bottom, formTop: f.top, titleTop: title.top, formWidth: f.width };
       });
-      expect(r.formRight, `form card right edge vs nav at step ${step}`).toBeLessThanOrEqual(r.navLeft - 8);
-      expect(r.formRight - r.formLeft).toBeGreaterThan(320);
+      expect(r.titleTop, `contact heading vs top bar at step ${step}`).toBeGreaterThanOrEqual(r.barBottom - 1);
+      expect(r.formWidth).toBeGreaterThan(320);
     }
     await ctx.close();
   });
 }
 
 for (const path of LEGAL.map((p) => p.path)) {
-  test(`legal text on ${path} is not covered by the side nav at 1440px`, async ({ page }) => {
+  test(`legal text on ${path} is not covered by the top bar at 1440px`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
     const r = await page.evaluate(() => {
-      const n = document.querySelector('.site-nav').getBoundingClientRect();
-      const right = Math.max(...[...document.querySelectorAll('.prose, .legal-title, .legal-intro')].map((e) => e.getBoundingClientRect().right));
-      return { navLeft: n.left, right };
+      const bar = document.querySelector('.site-header').getBoundingClientRect();
+      const title = document.querySelector('.legal-title').getBoundingClientRect();
+      return { barBottom: bar.bottom, titleTop: title.top };
     });
-    expect(r.right).toBeLessThanOrEqual(r.navLeft);
+    expect(r.titleTop).toBeGreaterThanOrEqual(r.barBottom);
   });
 }
 
@@ -361,16 +362,16 @@ for (const w of [320, 390]) {
   });
 }
 
-test('footer website details are not covered by the side nav at 1440px', async ({ page }) => {
+test('footer website details are not covered by the top bar at 1440px', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   for (const path of ['/', '/privacy.html']) {
     await page.goto(path);
     await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
     const r = await page.evaluate(() => ({
-      nav: document.querySelector('.site-nav').getBoundingClientRect().left,
-      right: Math.max(...[...document.querySelectorAll('#website-details dd, .legal-links a, .to-top')].map((e) => e.getBoundingClientRect().right)),
+      barBottom: document.querySelector('.site-header').getBoundingClientRect().bottom,
+      top: Math.min(...[...document.querySelectorAll('#website-details dd, .legal-links a, .to-top')].map((e) => e.getBoundingClientRect().top)),
     }));
-    expect(r.right, path).toBeLessThanOrEqual(r.nav);
+    expect(r.top, path).toBeGreaterThanOrEqual(r.barBottom);
   }
 });
 

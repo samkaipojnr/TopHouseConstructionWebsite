@@ -20,32 +20,36 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header" data-header data-on="dark">
-    <a class="logo-link" href="index.html" aria-label="Top House Construction home page">
-      <img class="logo-on-dark" src="assets/brand/logo-orange.png" alt="" width="1000" height="503">
-      <img class="logo-on-light" src="assets/brand/logo-dark.png" alt="" width="1000" height="503">
-    </a>
+    <div class="header-bar">
+      <a class="logo-link" href="index.html" aria-label="Top House Construction home page">
+        <picture>
+          <source srcset="assets/brand/logo-orange.webp" type="image/webp">
+          <img src="assets/brand/logo-orange.png" alt="" width="1000" height="503">
+        </picture>
+      </a>
 
-    <nav class="site-nav" aria-label="Main">
-      <div class="nav-actions">
-        <a class="btn btn-primary btn-sm" href="index.html#contact"><span class="btn-label">Get a free quote</span></a>
-        <a class="btn btn-outline-light btn-sm" href="tel:+6421479936"><span class="btn-label">Call Cole 021 479 936</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a class="nav-link" href="index.html#services">Services</a></li>
+          <li><a class="nav-link" href="index.html#quote-includes">Quotes</a></li>
+          <li><a class="nav-link" href="index.html#bathrooms">Bathrooms</a></li>
+          <li><a class="nav-link" href="index.html#process">How it works</a></li>
+          <li><a class="nav-link" href="index.html#gallery">Gallery</a></li>
+          <li><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn-outline-light btn-sm" href="tel:+6421479936"><span class="btn-label">Call Cole 021 479 936</span></a>
+          <a class="btn btn-primary btn-sm" href="index.html#contact"><span class="btn-label">Get a free quote</span></a>
+        </div>
+      </nav>
+
+      <div class="mobile-bar">
+        <a class="btn btn-primary btn-sm" href="index.html#contact"><span class="btn-label">Free quote</span></a>
+        <a class="btn btn-call btn-sm" href="tel:+6421479936" aria-label="Call Cole on 021 479 936"><span class="btn-label">Call</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+          <span data-menu-label>Menu</span>
+        </button>
       </div>
-      <ul>
-        <li><a class="nav-link" href="index.html#services"><span data-text="Services">Services</span></a></li>
-        <li><a class="nav-link" href="index.html#quote-includes"><span data-text="Quotes">Quotes</span></a></li>
-        <li><a class="nav-link" href="index.html#bathrooms"><span data-text="Bathrooms">Bathrooms</span></a></li>
-        <li><a class="nav-link" href="index.html#process"><span data-text="How it works">How it works</span></a></li>
-        <li><a class="nav-link" href="index.html#gallery"><span data-text="Gallery">Gallery</span></a></li>
-        <li><a class="nav-link" href="index.html#faq"><span data-text="FAQ">FAQ</span></a></li>
-      </ul>
-    </nav>
-
-    <div class="mobile-bar">
-      <a class="btn btn-primary btn-sm" href="index.html#contact"><span class="btn-label">Free quote</span></a>
-      <a class="btn btn-call btn-sm" href="tel:+6421479936" aria-label="Call Cole on 021 479 936"><span class="btn-label">Call</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
-        <span data-menu-label>Menu</span>
-      </button>
     </div>
   </header>
 
@@ -70,7 +74,7 @@
 
   <main id="main">
     <section class="legal-hero theme-dark" aria-labelledby="page-title">
-      <div class="wrap clear-nav">
+      <div class="wrap">
         <p class="label">Legal</p>
         <h1 id="page-title" class="legal-title">Privacy <span class="script">Policy</span></h1>
         <p class="legal-meta">Last updated: <time datetime="2026-12-12">12 December 2026</time></p>
@@ -79,7 +83,7 @@
     </section>
 
     <section class="legal-body theme-paper" aria-label="Privacy Policy">
-      <div class="wrap clear-nav legal-grid">
+      <div class="wrap legal-grid">
         <nav class="legal-toc" aria-labelledby="toc-title">
           <h2 id="toc-title">On this page</h2>
           <ol>
@@ -199,7 +203,7 @@
 
   <!-- FOOTER (shared by every page: keep index.html, privacy.html, terms.html, cookies.html and refund-policy.html in step) -->
   <footer class="site-footer theme-deep">
-    <div class="wrap clear-nav footer-grid">
+    <div class="wrap footer-grid">
       <div class="footer-brand">
         <img src="assets/brand/logo-orange.png" alt="Top House Construction" width="1000" height="503" loading="lazy">
         <p class="footer-blurb">Decks, bathroom remodels and handyman repairs across Auckland.</p>
@@ -240,10 +244,10 @@
         </dl>
       </section>
     </div>
-    <div class="wrap clear-nav footer-call">
+    <div class="wrap footer-call">
       <p>Prefer to talk? Call Cole on <a class="tel-link" href="tel:+6421479936">021 479 936</a>.</p>
     </div>
-    <div class="wrap clear-nav footer-base">
+    <div class="wrap footer-base">
       <p>&copy; <span data-year>2026</span> Top House Construction. All rights reserved.</p>
       <nav aria-label="Legal">
         <ul class="legal-links">

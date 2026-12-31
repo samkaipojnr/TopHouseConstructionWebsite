@@ -8,7 +8,7 @@
   var yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  /* Header ink follows the section under it (no panels). Dark: orange logo, white links. Light: navy logo and text. */
+  /* Header stays light-on-navy. Transparent over the hero, solid once scrolled. */
   var header = document.querySelector("[data-header]");
   var currentOn = "dark";
   function isDarkTheme(el) {
@@ -40,6 +40,26 @@
   window.addEventListener("scroll", updateHeader, { passive: true });
   window.addEventListener("resize", updateHeader);
   updateHeader();
+
+  /* Highlight the section currently under the top bar. */
+  var navLinks = document.querySelectorAll(".site-nav .nav-link");
+  function updateActiveLink() {
+    var current = null;
+    navLinks.forEach(function (link) {
+      var href = link.getAttribute("href") || "";
+      var hashAt = href.indexOf("#");
+      if (hashAt < 0) return;
+      var section = document.getElementById(href.slice(hashAt + 1));
+      if (!section) return;
+      if (section.getBoundingClientRect().top <= 160) current = link;
+    });
+    navLinks.forEach(function (link) {
+      if (link === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("scroll", updateActiveLink, { passive: true });
+  updateActiveLink();
 
   /* Reveals */
   var revealEls = document.querySelectorAll("[data-reveal]");
@@ -204,9 +224,10 @@
   var label = document.querySelector("[data-menu-label]");
   var lastFocus = null;
   function focusables() {
+    var logo = document.querySelector(".logo-link");
     var bar = Array.prototype.slice.call(document.querySelectorAll(".mobile-bar a[href], .mobile-bar button"));
     var inside = Array.prototype.slice.call(panel.querySelectorAll("a[href], button:not([disabled])"));
-    return bar.concat(inside);
+    return (logo ? [logo] : []).concat(bar, inside);
   }
   function openMenu() {
     lastFocus = document.activeElement;
@@ -247,7 +268,7 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    window.matchMedia("(min-width: 992px)").addEventListener("change", function (e) {
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", function (e) {
       if (e.matches && toggle.getAttribute("aria-expanded") === "true") closeMenu(false);
     });
   }
